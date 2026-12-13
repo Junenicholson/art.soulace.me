@@ -1553,7 +1553,7 @@ button, input, textarea, select {
             <button type="button" class="filter-pill" data-type="gallery" aria-pressed="false">갤러리</button>
           </div>
           <label class="open-only-toggle">
-            <input type="checkbox" id="openOnlyToggle">
+            <input type="checkbox" id="openOnlyToggle" checked>
             <span>문 연 곳만</span>
           </label>
         </div>
@@ -2029,7 +2029,7 @@ if(root)root.ExhibitionOptimizer=api;
     visitDay: TODAY_ISO,
     activeRegion: 'ALL',
     venueType: 'ALL', // 'ALL' | 'museum' | 'gallery'
-    openOnly: false,
+    openOnly: true,
     searchQuery: '',
     selectedExIds: [],
     routeOrderVenueIds: null,
@@ -3520,6 +3520,7 @@ if(root)root.ExhibitionOptimizer=api;
 
   // Initial render (parse URL first so header/day pills/tabs match ?d= and ?e=)
   const restoredRoute = restoreFromUrl();
+  if (openOnlyToggle) openOnlyToggle.checked = state.openOnly;
   renderHeader();
   renderDayPills();
   renderFreshness();
