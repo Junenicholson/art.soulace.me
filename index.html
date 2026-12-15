@@ -4,14 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="phone-entry-exempt" content="전시 지도 디자인 v3">
-<title>전시길 — 서울·근교 전시 지도</title>
-<meta name="description" content="서울·근교 미술관과 갤러리 전시를 마감 임박순으로 고르고, 도보 동선까지 한 번에 짜는 전시 지도.">
+<title>전시길 — 서울·근교 전시 지도 · 미술관·갤러리 도보 동선</title>
+<meta name="description" content="서울·근교 미술관·갤러리 전시를 방문일 기준 문 연 곳만 마감 임박순으로 고르고, 한남·삼청·서촌·청담·을지로 도보 동선까지 한 번에 짜는 무료 전시 지도 웹앱.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://art.soulace.me/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="전시길">
+<meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="전시길 — 서울·근교 전시 지도">
-<meta property="og:description" content="마감 임박순으로 고르고, 도보 동선까지 한 번에.">
-<meta property="og:url" content="https://art.soulace.me">
+<meta property="og:description" content="서울·근교 미술관·갤러리 전시를 문 연 곳만 마감 임박순으로 고르고, 도보 동선까지 한 번에.">
+<meta property="og:url" content="https://art.soulace.me/">
 <meta property="og:image" content="https://art.soulace.me/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="전시길 — 서울·근교 전시 지도">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="전시길 — 서울·근교 전시 지도">
+<meta name="twitter:description" content="서울·근교 미술관·갤러리 전시를 문 연 곳만 마감 임박순으로 고르고, 도보 동선까지 한 번에.">
+<meta name="twitter:image" content="https://art.soulace.me/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://art.soulace.me/#website","url":"https://art.soulace.me/","name":"전시길","alternateName":["서울·근교 전시 지도","전시길 서울 전시 지도"],"inLanguage":"ko-KR","description":"서울·근교 미술관·갤러리 111곳(한남·삼청·청담·부암·연남·연희·용산·서촌·성수 등)의 전시 109건을 방문일 기준 문 연 곳만 마감 임박순으로 보고 도보 동선까지 짜는 무료 전시 지도."},{"@type":"WebApplication","@id":"https://art.soulace.me/#webapp","url":"https://art.soulace.me/","name":"전시길 — 서울·근교 전시 지도","applicationCategory":"TravelApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript for interactive routing","inLanguage":"ko-KR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"dateModified":"2026-12-16","areaServed":{"@type":"Place","name":"서울 및 수도권 근교"},"featureList":["방문일 기준 휴관·개관 자동 필터링","마감 임박순 서울·근교 미술관 및 갤러리 전시 목록","출발역 기준 도보 최단 동선 계산 및 네이버 지도 연동","코스 링크 공유 및 신규 전시·갤러리 제안"],"image":"https://art.soulace.me/og-image.png"}]}</script>
 <script>
 (function(){
   if (location.hostname !== "art.soulace.me") return;
@@ -1586,7 +1597,119 @@ button, input, textarea, select {
         <button type="button" class="text-btn" id="clearSelectionBtn" hidden>선택 비우기</button>
       </div>
 
-      <ul class="exhibition-list" id="exhibitionList" aria-label="마감 임박순 전시 목록"></ul>
+      <noscript>
+        <p class="page-sub" style="margin:0 0 12px;">전시길은 서울·근교 미술관·갤러리 전시를 마감 임박순으로 보고 도보 동선을 짜는 무료 전시 지도입니다. 필터·동선 기능을 쓰려면 브라우저에서 JavaScript를 켜 주세요.</p>
+      </noscript>
+      <ul class="exhibition-list" id="exhibitionList" aria-label="마감 임박순 전시 목록"><li class="ex-item ex-seo-summary"><div class="ex-title">서울·근교 미술관·갤러리 111곳 전시 지도 (기준일 2026-12-16)</div><div class="ex-meta">진행 중·예정 전시 109건 · 주요 권역: 삼청 24건, 한남 19건, 근교 12건, 용산 8건, 부암 6건, 청담 6건, 을지로 5건, 평창 4건, 서촌 3건, 성수 2건</div></li>
+<li class="ex-item"><div class="ex-title">갤러리 기체 — MICR(0)CLIMATE</div><div class="ex-meta">기타 · 2026-11-19–2026-12-17 · 수–토 12:00–18:00 · 서울 성북구 창경궁로43길 27</div></li>
+<li class="ex-item"><div class="ex-title">화이트큐브 서울 — African Still Life</div><div class="ex-meta">청담 · 시어스터 게이츠 · 2026-11-04–2026-12-18 · 10:00–18:00 · 서울 강남구 도산대로45길 6</div></li>
+<li class="ex-item"><div class="ex-title">갤러리신라 서울 — 기획 그룹전</div><div class="ex-meta">한남 · 곽인식·귄터 움버그·니콜라 샤르동·로버트 배리·리차드 롱·리차드 세라·베르나르 오베르탱·아키오 이가라시 · 2026-11-13–2026-12-18 · 수–토 12:00–19:00 · 서울 용산구 보광로60길 11</div></li>
+<li class="ex-item"><div class="ex-title">아뜰리에 아키 — 형태의 사이 Between Forms</div><div class="ex-meta">성수 · 정그림·진지현·최유성 · 2026-11-05–2026-12-19 · 월–토 10:00–19:00, 일 휴관 · 서울 성동구 서울숲2길 32-14 갤러리아포레 1층·지하1층</div></li>
+<li class="ex-item"><div class="ex-title">초이앤초이 갤러리 — 정원으로의 회귀 A Garden of Earthly Delights</div><div class="ex-meta">연남·연희 · 23인 단체전 · 2026-11-14–2026-12-19 · 화–토 10:00–18:00, 공휴일 휴관 · 서울 서대문구 연희로11가길 48-10</div></li>
+<li class="ex-item"><div class="ex-title">스페이스 소 — 여름, 가위, 숨구멍</div><div class="ex-meta">부암 · 최수앙 · 2026-11-20–2026-12-19 · 화–토 11:00–19:00, 일·월 휴무 · 서울특별시 종로구 자하문로 242 5층</div></li>
+<li class="ex-item"><div class="ex-title">누크갤러리 · nook gallery — 그게 더 아름답고 따뜻하다 · The Beautiful and Warm Way</div><div class="ex-meta">부암 · 노석미 · 정선우 · 2026-11-26–2026-12-19 · 화–토 11:00–18:00 · 서울 종로구 평창34길 8-3</div></li>
+<li class="ex-item"><div class="ex-title">스페이스 씨 · 코리아나미술관 — 입안의 말비늘: 소노글리픽 스코어</div><div class="ex-meta">청담 · 김온 · 2026-12-11–2026-12-19 · 10:30–18:00 · 서울 강남구 언주로 827 스페이스 씨</div></li>
+<li class="ex-item"><div class="ex-title">서울시립 사진미술관 — 포토 디스커버리 프로젝트: 기계적 시선: 접촉하여 보기</div><div class="ex-meta">기타 · 2026-10-28–2026-12-20 · 화–금 10:00–20:00, 토·일·공휴일(동절기 11~2월) 10:00–18:00 (입장 마감 1시간 전, 월·1/1 휴관) · 서울 도봉구 마들로13길 68 <a href="https://sema.seoul.go.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">갤러리현대 — (no)thing</div><div class="ex-meta">삼청 · 이명호 · 2026-10-29–2026-12-20 · 10:00–18:00 · 서울 종로구 삼청로 14</div></li>
+<li class="ex-item"><div class="ex-title">엔에이 · N/A — Mouth to Mouth</div><div class="ex-meta">을지로 · LESS · Hyunjin Song Lee · Yonsok Yi · Jeong-ui Yun · 2026-11-20–2026-12-20 · 목–토 12:00–19:00, 일 14:00–19:00, 수 사전예약제 (월·화 휴관) · 서울 중구 창경궁로5길 27</div></li>
+<li class="ex-item"><div class="ex-title">파이프갤러리 — Potential Remains</div><div class="ex-meta">한남 · 이시평 · 2026-11-26–2026-12-23 · 화–토 10:00–18:00 · 서울 용산구 대사관로 21 2–3층</div></li>
+<li class="ex-item"><div class="ex-title">성곡미술관 — 성곡미술관 2026 오픈콜</div><div class="ex-meta">서촌 · 권혜승, 김지원, 안병남 · 2026-12-03–2026-12-23 · 화–일 10:00–18:00 (입장 마감 17:30, 월 휴관) · 서울 종로구 경희궁길 42 <a href="http://www.sungkokmuseum.org" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">성곡미술관 — 후지필름 코리아 GFX 특별전: 가면의 섬</div><div class="ex-meta">서촌 · 한국 사진가 8인 · 2026-12-03–2026-12-23 · 화–일 10:00–18:00 (입장 마감 17:30, 월 휴관) · 서울 종로구 경희궁길 42 <a href="http://www.sungkokmuseum.org" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">리만머핀 서울 — In the Continuum</div><div class="ex-meta">한남 · 김윤신 · 2026-11-05–2026-12-24 · 11:00–19:00 · 서울 용산구 이태원로 213</div></li>
+<li class="ex-item"><div class="ex-title">페로탕 도산파크 — Paradise Opens Tomorrow</div><div class="ex-meta">청담 · 메디 가디안루 · 2026-11-05–2026-12-24 · 10:00–18:00 · 서울 강남구 도산대로45길 10</div></li>
+<li class="ex-item"><div class="ex-title">엑스라지 · xlarge — 목소리를 위한 7개의 에피소드</div><div class="ex-meta">삼청 · 홍승혜 (Hong Seung-Hye) · 2026-11-11–2026-12-24 · 수–토 12:00–18:00 (전시 기간 중 사전예약제 · 당일 예약 불가 · 일–화 휴관) · 서울 종로구 가회동 (예약 확정 시 상세 주소 안내)</div></li>
+<li class="ex-item"><div class="ex-title">챕터투 — Unknown</div><div class="ex-meta">연남·연희 · 김병진 · 2026-11-13–2026-12-24 · 화–금 10:00–18:00 · 토 12:00–18:00 · 서울 마포구 동교로27길 54</div></li>
+<li class="ex-item"><div class="ex-title">FIM 핌 서울 — Plastikos</div><div class="ex-meta">한남 · 이성경·한성우·최봉석 · 2026-11-21–2026-12-24 · 화–토 11:00–18:00 · 서울 용산구 유엔빌리지길 11 B104호 (2층)</div></li>
+<li class="ex-item"><div class="ex-title">아라리오갤러리 서울 — Paradise</div><div class="ex-meta">삼청 · 안창홍 · 2026-11-04–2026-12-26 · 화–토 11:00–18:00, 일·월 휴관 · 서울 종로구 율곡로 85</div></li>
+<li class="ex-item"><div class="ex-title">탕컨템포러리 서울 — 상상 · Begegnung · Asombro</div><div class="ex-meta">청담 · 2026-11-28–2026-12-26 · 화–토 10:30–18:00 · 서울 강남구 압구정로75길 6 지하2층</div></li>
+<li class="ex-item"><div class="ex-title">에이라운지 — Swing Swing</div><div class="ex-meta">부암 · 권용주·이형구·김지원·권현빈·써니킴 · 2026-12-08–2026-12-26 · 화–토 11:00–18:00 · 서울특별시 종로구 부암동 백석동1가길 45</div></li>
+<li class="ex-item"><div class="ex-title">스페이스K 서울 — 친구, 그리고 이웃 FRIENDS AND NEIGHBORS</div><div class="ex-meta">기타 · KAWS · 2026-07-23–2026-12-27 · 화–일 10:00–18:00, 월 휴관 (검색 요약) · 서울 강서구 마곡중앙8로 32</div></li>
+<li class="ex-item"><div class="ex-title">호암미술관 — 2026 아트스펙트럼: 방이있고 모든 라디오가 각기 다른 주파수를 향하고 있다</div><div class="ex-meta">근교 · 아시아 중심 작가·창작자 23명(팀) · 2026-09-01–2026-12-27 · 화–일 10:00–18:00 (매표 마감 17:00, 월·1/1·설/추석 당일 휴관) · 경기 용인시 처인구 포곡읍 에버랜드로562번길 38 <a href="https://www.leeumhoam.org/hoam" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">리움미술관 — 우스모스 · OUSSSMOS</div><div class="ex-meta">한남 · 구정아 · 2026-09-05–2026-12-27 · 10:00–18:00 · 서울 용산구 이태원로55길 60-16</div></li>
+<li class="ex-item"><div class="ex-title">아트선재센터 — 버티컬즈</div><div class="ex-meta">삼청 · 구나·김민훈·이다미·이립·전우진·최고은·황수연 · 2026-10-27–2026-12-27 · 12:00–18:00 · 서울 종로구 율곡로3길 87</div></li>
+<li class="ex-item"><div class="ex-title">아트선재센터 — 불, 어느 아카이브</div><div class="ex-meta">삼청 · 고이즈미 메이로 · 2026-10-27–2026-12-27 · 12:00–18:00 · 서울 종로구 율곡로3길 87</div></li>
+<li class="ex-item"><div class="ex-title">아트선재센터 — 이갈이</div><div class="ex-meta">삼청 · 최하늘 · 2026-10-27–2026-12-27 · 12:00–18:00 · 서울 종로구 율곡로3길 87</div></li>
+<li class="ex-item"><div class="ex-title">현대화랑 — IMAGINATIO</div><div class="ex-meta">삼청 · 박민준 · 2026-11-11–2026-12-27 · 10:00–18:00 · 서울 종로구 삼청로 8</div></li>
+<li class="ex-item"><div class="ex-title">실린더 2 · CYLINDER TWO — The Wellness Complex</div><div class="ex-meta">용산 · Maryam Jafri (기획 이설희) · 2026-11-28–2026-12-27 · 목–일 13:00–19:00 (전시 공지 기준) · 서울 용산구 한강대로48길 24</div></li>
+<li class="ex-item"><div class="ex-title">이화익갤러리 — Make-believe</div><div class="ex-meta">삼청 · 박기일 · 2026-12-09–2026-12-29 · 월–토 10:00–18:00, 일·공휴일 휴관 · 서울 종로구 율곡로3길 67</div></li>
+<li class="ex-item"><div class="ex-title">PKM 갤러리 — 부유하는 아이 · Floating I</div><div class="ex-meta">삼청 · 정영도 · 2026-11-13–2026-12-30 · 10:00–18:00 · 서울 종로구 삼청로7길 40</div></li>
+<li class="ex-item"><div class="ex-title">캔파운데이션 · MO BY CAN — Scrap, Screen, Story (MO BY CAN)</div><div class="ex-meta">한남 · 명륜동 작업실 결과보고전 · 2026-11-24–2026-12-30 · 월–토 10:00–18:00 · 서울 용산구 이태원로27길 101 (한남동 733-70) 1층</div></li>
+<li class="ex-item"><div class="ex-title">서울공예박물관 — 漆-옻나무에서 칠기로</div><div class="ex-meta">삼청 · 2025-06-27–2026-12-31 · 화–일 10:00–18:00 (입장 마감 17:30, 월·1/1 휴관; 아카이브실은 화–금 10:00–17:30) · 서울 종로구 율곡로3길 4 <a href="https://craftmuseum.seoul.go.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">환기미술관 — 컬렉터 김향안, 그 후</div><div class="ex-meta">부암 · 김향안 소장품 · 2026-07-24–2026-12-31 · 화–일 10:00–18:00 (입장 마감 17:10, 월·1/1·설/추석 연휴 휴관) · 서울 종로구 자하문로40길 63 <a href="https://whankimuseum.org" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">환기미술관 — 환기미술관 하이라이트 II</div><div class="ex-meta">부암 · 김환기 · 2026-07-24–2026-12-31 · 화–일 10:00–18:00 (입장 마감 17:10, 월·1/1·설/추석 연휴 휴관) · 서울 종로구 자하문로40길 63 <a href="https://whankimuseum.org" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">캔파운데이션 · MO BY CAN — Drawings (OLD HOUSE)</div><div class="ex-meta">한남 · 이수안 · 2026-12-10–2026-12-31 · 월–토 10:00–18:00 · 서울 용산구 이태원로27길 101 (한남동 733-70) 1층</div></li>
+<li class="ex-item"><div class="ex-title">상히읗 — Tree</div><div class="ex-meta">한남 · 강동훈·김신영·김주상·김해미 외(24인) · 2026-12-11–2027-01-02 · 화–토 11:00–18:00 (10/2 공식 About 기준) · 서울 용산구 신흥로 30</div></li>
+<li class="ex-item"><div class="ex-title">신세계갤러리 청담 · 분더샵 — LUGO</div><div class="ex-meta">청담 · 2026-12-03–2027-01-05 · 화–토 10:00–18:00 · 서울 강남구 압구정로60길 21 분더샵 청담 지하1층</div></li>
+<li class="ex-item"><div class="ex-title">마이어리거울프 — A Body of Works</div><div class="ex-meta">한남 · 안나 레아 후흐트 · Anna Lea Hucht · 2026-11-18–2027-01-07 · 10:00–18:00 · 서울 용산구 독서당로29길 6, 1층</div></li>
+<li class="ex-item"><div class="ex-title">글래드스톤 서울 — Floating Islands</div><div class="ex-meta">한남 · 백승아 · 2026-11-12–2027-01-09 · 10:00–18:00 · 서울 용산구 이태원로55가길 1</div></li>
+<li class="ex-item"><div class="ex-title">페이스 — The Wild Asphalt</div><div class="ex-meta">한남 · 팸 에블린 · Pam Evelyn · 2026-11-12–2027-01-09 · 11:00–18:00 · 서울 용산구 이태원로 267</div></li>
+<li class="ex-item"><div class="ex-title">디스위켄드룸 — 외피의 발생 Study of Tomorrows</div><div class="ex-meta">한남 · 문민 · 2026-12-03–2027-01-09 · 수–토 12:00–19:00 · 서울 용산구 한남대로42길 30</div></li>
+<li class="ex-item"><div class="ex-title">호리 아트스페이스 — 겨울 속 봄Ⅱ</div><div class="ex-meta">삼청 · 남지형 · 2026-12-12–2027-01-09 · 서울 종로구 삼청로7길 11</div></li>
+<li class="ex-item"><div class="ex-title">갤러리조은 · Gallery Joeun — From Here to There</div><div class="ex-meta">한남 · 최명애 (Choi Myung-ae) · 2026-12-17–2027-01-09 · 월–토 10:00–18:00 (일 휴관) · 서울 용산구 이태원로55가길 3, 1층</div></li>
+<li class="ex-item"><div class="ex-title">국립현대미술관 서울 — 서도호의 현장들(필름앤비디오 상영)</div><div class="ex-meta">삼청 · 서도호 · 2026-11-11–2027-01-10 · 10:00–18:00, 수·토 10:00–21:00(18시 이후 무료) · 서울 종로구 삼청로 30</div></li>
+<li class="ex-item"><div class="ex-title">김종영미술관 — 오귀원 초대전</div><div class="ex-meta">평창 · 오귀원 · 2026-11-13–2027-01-10 · 화–일 10:00–17:00 (동절기, 월 휴관 · 무료) · 서울 종로구 평창32길 30 <a href="https://www.kimchongyung.com" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">가나아트센터 — 산은 움직이지 않고</div><div class="ex-meta">평창 · 김환기 · 유영국 · 이성자 · 윤명로 · 황재형 · 오치균 · 이명복 · 2026-12-03–2027-01-10 · 화–일 10:00–19:00 (월 휴관) · 서울 종로구 평창30길 28 <a href="https://www.ganaart.com" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">두아르트 스퀘이라 서울 — Fool 바보</div><div class="ex-meta">한남 · 김현진 · 2026-11-15–2027-01-16 · 10:00–18:00 · 서울 용산구 한남대로20길 61-17, 1·3층</div></li>
+<li class="ex-item"><div class="ex-title">에스더쉬퍼 — Joy / The structure of feeling / Be with me always, take any form</div><div class="ex-meta">한남 · 라이언 갠더 · 2026-11-21–2027-01-16 · 11:00–18:00 · 서울 용산구 한남대로46길 24</div></li>
+<li class="ex-item"><div class="ex-title">휘슬 — Hovering</div><div class="ex-meta">한남 · 안정주 · 2026-11-28–2027-01-16 · 13:00–19:00 · 서울 용산구 회나무로13길 12</div></li>
+<li class="ex-item"><div class="ex-title">국립중앙박물관 — 천년의 봉인을 열다 — 돈황 불교 사경 소장품 특별공개</div><div class="ex-meta">용산 · 2026-10-23–2027-01-24 · 월·화·목·금·일 10:00–18:00, 수·토 10:00–21:00 (30분 전 마감) · 서울 용산구 서빙고로 137</div></li>
+<li class="ex-item"><div class="ex-title">일민미술관 — 마나 MANA</div><div class="ex-meta">삼청 · 고요손·곽지수·구동희·염머피·이형구·정금형 · 2026-11-25–2027-01-24 · 화–일 11:00–19:00 (IG 소개글) · 서울 종로구 세종대로 152</div></li>
+<li class="ex-item"><div class="ex-title">DDP 디자인뮤지엄 — 2026 기관협력 특별전: 가장 긴, 시작 (The Longest Beginning)</div><div class="ex-meta">을지로 · 2026-11-20–2027-01-29 · 월–일 10:00–20:00 (입장 마감 19:00; 1/1·설/추석 당일 및 전시 교체기 휴관, 개별 전시별 상이) · 서울 중구 을지로 281 <a href="https://www.ddp.or.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">국립중앙박물관 — 사계절 푸른 대나무, 도자기에 담다</div><div class="ex-meta">용산 · 2026-06-23–2027-01-31 · 월·화·목·금·일 10:00–18:00, 수·토 10:00–21:00 (30분 전 마감) · 서울 용산구 서빙고로 137</div></li>
+<li class="ex-item"><div class="ex-title">국제갤러리 — BLANK</div><div class="ex-meta">삼청 · 제니 홀저 · 2026-11-19–2027-01-31 · 월–토 10:00–18:00 / 일·공휴일 10:00–17:00 · 서울 종로구 삼청로 54</div></li>
+<li class="ex-item"><div class="ex-title">국제갤러리 — 줄기와 마디 · Stems and Nodes</div><div class="ex-meta">삼청 · 이희준 · 2026-11-19–2027-01-31 · 월–토 10:00–18:00 / 일·공휴일 10:00–17:00 · 서울 종로구 삼청로 54</div></li>
+<li class="ex-item"><div class="ex-title">WWF · Working With Friend — Wonderland</div><div class="ex-meta">한남 · Kentaro Okawara (오카와라 켄타로) · 2026-12-05–2027-01-31 · 운영시간 미확인 (주말 밤 이자카야 팝업: 12/12 토 19:00–01:00) · 서울 용산구 한남대로 162</div></li>
+<li class="ex-item"><div class="ex-title">서울공예박물관 — 쇼윈도갤러리: 장소의 기억들</div><div class="ex-meta">삼청 · 2026-12-16–2027-01-31 · 화–일 10:00–18:00 (입장 마감 17:30, 월·1/1 휴관; 아카이브실은 화–금 10:00–17:30) · 서울 종로구 율곡로3길 4 <a href="https://craftmuseum.seoul.go.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">금호미술관 — 드로잉의 행방</div><div class="ex-meta">삼청 · 구기정 외 6인 · 2026-12-18–2027-01-31 · 화–일 10:00–18:00 (월 휴관) · 서울 종로구 삼청로 18</div></li>
+<li class="ex-item"><div class="ex-title">국립현대미술관 서울 — 서도호</div><div class="ex-meta">삼청 · 서도호 · 2026-08-27–2027-02-09 · 10:00–18:00, 수·토 10:00–21:00(18시 이후 무료) · 서울 종로구 삼청로 30</div></li>
+<li class="ex-item"><div class="ex-title">타데우스 로팍 — Form Talks</div><div class="ex-meta">한남 · 토니 크랙 · 2026-11-26–2027-02-13 · 10:00–18:00 · 서울 용산구 독서당로 122-1, 1–2층</div></li>
+<li class="ex-item"><div class="ex-title">석파정 서울미술관 — 임직순 작고 30주기 특별전: 내면의 세계를 그리고 싶다</div><div class="ex-meta">부암 · 임직순 · 2026-10-07–2027-02-14 · 수–일 10:00–18:00 (입장 마감 17:00; 석파정 10:00–17:00, 월·화 휴관) · 서울 종로구 창의문로11길 4-1 <a href="https://seoulmuseum.org" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">구하우스 미술관 — 조덕현 展 – 므네모시네 : 기억의 강</div><div class="ex-meta">근교 · 조덕현 · 2026-10-14–2027-02-14 · 수–금 13:00–17:00 · 토·일 10:30–17:00 (동절기, 월·화 휴관) · 경기 양평군 서종면 무내미길 49-12 <a href="https://www.koohouse.org" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">미메시스 아트 뮤지엄 — BOOK+IMAGE 14: 보이저-데어 · 보이저-히어</div><div class="ex-meta">근교 · 미메시스 컬렉션 기획전 · 2026-11-04–2027-02-14 · 수–일 10:00–18:00 (동절기, 월·화 휴관) · 경기 파주시 문발로 253 <a href="https://www.mimesisartmuseum.co.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">뮤지엄한미 삼청별관 — Morphing</div><div class="ex-meta">삼청 · 김태동 · 2026-11-20–2027-02-14 · 화–일 10:00–18:00, 월 휴관 · 서울 종로구 삼청로11길 11</div></li>
+<li class="ex-item"><div class="ex-title">송은 — 제26회 송은미술대상전</div><div class="ex-meta">청담 · 본선 진출 작가 20인 (강철규·김진희·노송희 외) · 2026-12-16–2027-02-20 · 11:00–18:30 · 서울 강남구 도산대로 441</div></li>
+<li class="ex-item"><div class="ex-title">DDP 디자인뮤지엄 — 현대카드 컬처프로젝트 31 웨인 티보: The Order of Things</div><div class="ex-meta">을지로 · 웨인 티보 (Wayne Thiebaud) · 2026-09-19–2027-02-21 · 월–일 10:00–20:00 (입장 마감 19:00; 1/1·설/추석 당일 및 전시 교체기 휴관, 개별 전시별 상이) · 서울 중구 을지로 281 <a href="https://www.ddp.or.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">서울시립미술관 서소문본관 — 린 허쉬만 리슨: 나의 [나]들</div><div class="ex-meta">기타 · 린 허쉬만 리슨 (Lynn Hershman Leeson) · 2026-10-21–2027-02-21 · 화–목 10:00–20:00, 금 10:00–21:00, 토·일·공휴일(동절기 11~2월) 10:00–18:00 (입장 마감 1시간 전, 월·1/1 휴관) · 서울 중구 덕수궁길 61 <a href="https://sema.seoul.go.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">백아트 — Good Goods Supermarket</div><div class="ex-meta">삼청 · 2026-12-09–2027-02-27 · 화–일 11:00–18:00 · 서울 종로구 율곡로3길 74-13</div></li>
+<li class="ex-item"><div class="ex-title">국립현대미술관 서울 — 그래도 해보던 날들</div><div class="ex-meta">삼청 · 2026-04-17–2027-02-28 · 10:00–18:00, 수·토 10:00–21:00(18시 이후 무료) · 서울 종로구 삼청로 30</div></li>
+<li class="ex-item"><div class="ex-title">아모레퍼시픽미술관 — Sol LeWitt: Open Structure</div><div class="ex-meta">용산 · 솔 르윗 · 2026-09-01–2027-02-28 · 화–일 10:00–18:00, 월 휴관 (검색 요약) · 서울 용산구 한강대로 100</div></li>
+<li class="ex-item"><div class="ex-title">피크닉 — 데보라 터브빌: 분위기 (Deborah Turbeville: Photocollage)</div><div class="ex-meta">기타 · 데보라 터브빌 (Deborah Turbeville) · 2026-10-23–2027-02-28 · 화–일 10:00–18:00 (입장 마감 17:00, 월 휴관) · 서울 중구 퇴계로6가길 30 <a href="https://piknic.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">토탈미술관 — 한국미술 0년: 42개의 이야기</div><div class="ex-meta">평창 · 개관 50주년 특별전 · 2026-10-25–2027-02-28 · 화–일 13:00–18:00 (입장 마감 17:30, 월·공휴일 휴관) · 서울 종로구 평창32길 8 <a href="https://totalmuseum.org" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">서울시립미술관 서소문본관 — 요모조모 이슬기</div><div class="ex-meta">기타 · 이슬기 · 2026-11-26–2027-02-28 · 화–목 10:00–20:00, 금 10:00–21:00, 토·일·공휴일(동절기 11~2월) 10:00–18:00 (입장 마감 1시간 전, 월·1/1 휴관) · 서울 중구 덕수궁길 61 <a href="https://sema.seoul.go.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">수원시립미술관 — 블랑 블랙 파노라마</div><div class="ex-meta">근교 · 이배 · 이수경 · 최병소 · 고산금 외 · 2026-02-12–2027-03-01 · 화–일 10:00–18:00 (동절기, 입장 마감 17:00, 월 휴관) · 경기 수원시 팔달구 정조로 833 <a href="https://suma.suwon.go.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">퐁피두센터 한화 — 새겨지는 것들 (정원 프로젝트)</div><div class="ex-meta">기타 · 63 아우돌프 가든 · 2026-09-06–2027-03-07 · 화·목·금·일 10:00–18:00, 수·토 10:00–21:00 (월 휴관, 30분 전 마감) · 서울 영등포구 63로 50 63빌딩 별관</div></li>
+<li class="ex-item"><div class="ex-title">서울공예박물관 — 현대공예 기증특별전: 에퀴녹스: 추분_춘분</div><div class="ex-meta">삼청 · 장응복 · 2026-09-22–2027-03-07 · 화–일 10:00–18:00 (입장 마감 17:30, 월·1/1 휴관; 아카이브실은 화–금 10:00–17:30) · 서울 종로구 율곡로3길 4 <a href="https://craftmuseum.seoul.go.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">수원시립미술관 — 이영일 · 돌봄 연습</div><div class="ex-meta">근교 · 이영일 · 박수연 · 신민준 · 신수와 · 윤소린 · 2026-11-26–2027-03-07 · 화–일 10:00–18:00 (동절기, 입장 마감 17:00, 월 휴관) · 경기 수원시 팔달구 정조로 833 <a href="https://suma.suwon.go.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">국립중앙박물관 — 아는 사람만 아는 문인화가, 이인상</div><div class="ex-meta">용산 · 이인상 · 2026-11-27–2027-03-14 · 월·화·목·금·일 10:00–18:00, 수·토 10:00–21:00 (30분 전 마감) · 서울 용산구 서빙고로 137</div></li>
+<li class="ex-item"><div class="ex-title">백남준아트센터 — NJP 라운지 3</div><div class="ex-meta">근교 · 하지민 · 2026-11-12–2027-03-19 · 화–일 10:00–18:00 (입장 마감 17:00, 월 휴관) · 경기 용인시 기흥구 백남준로 10 <a href="https://njp.ggcf.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">김종영미술관 — 김종영의 예술 수업 vol. 1 : 작업과 글쓰기</div><div class="ex-meta">평창 · 김종영 · 2026-09-04–2027-03-21 · 화–일 10:00–17:00 (동절기, 월 휴관 · 무료) · 서울 종로구 평창32길 30 <a href="https://www.kimchongyung.com" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">국립현대미술관 과천 — 조지아 오키프와 미국 모더니즘</div><div class="ex-meta">근교 · 조지아 오키프 (Georgia O&#x27;Keeffe) 외 · 2026-11-12–2027-03-21 · 화–일 10:00–18:00 (월·1/1 휴관) · 경기 과천시 광명로 313 <a href="https://www.mmca.go.kr/visitingInfo/gwacheonInfo.do" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">서울시립 사진미술관 — 확산의 물결</div><div class="ex-meta">기타 · 2026-11-25–2027-03-21 · 화–금 10:00–20:00, 토·일·공휴일(동절기 11~2월) 10:00–18:00 (입장 마감 1시간 전, 월·1/1 휴관) · 서울 도봉구 마들로13길 68 <a href="https://sema.seoul.go.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">서울시립 북서울미술관 — 사운드는 언제나 살아있다 (Sound Always Alive)</div><div class="ex-meta">기타 · 국내외 19개 팀 (한국·폴란드·독일 등) · 2026-12-10–2027-03-21 · 화–목 10:00–20:00, 금 10:00–21:00, 토·일·공휴일(동절기 11~2월) 10:00–18:00 (입장 마감 1시간 전, 월·1/1 휴관) · 서울 노원구 동일로 1238 <a href="https://sema.seoul.go.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">서울시립미술관 서소문본관 — 송수련 컬렉션 기증기획전: 관조―추상</div><div class="ex-meta">기타 · 송수련 외 · 2026-12-17–2027-03-21 · 화–목 10:00–20:00, 금 10:00–21:00, 토·일·공휴일(동절기 11~2월) 10:00–18:00 (입장 마감 1시간 전, 월·1/1 휴관) · 서울 중구 덕수궁길 61 <a href="https://sema.seoul.go.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">양주시립장욱진미술관 — 교만은 겸손보다 좋다</div><div class="ex-meta">근교 · 장욱진 · 2026-09-16–2027-03-28 · 화–일 10:00–18:00 (입장 마감 17:00, 월 휴관) · 경기 양주시 장흥면 권율로 193 <a href="https://www.yangju.go.kr/changucchin/index.do" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">백남준아트센터 — 하늘의 잔물결을 따라 — 달, 메아리, 모기, 그리고 밈</div><div class="ex-meta">근교 · 현대 트랜스로컬 시리즈 · 2026-11-05–2027-03-28 · 화–일 10:00–18:00 (입장 마감 17:00, 월 휴관) · 경기 용인시 기흥구 백남준로 10 <a href="https://njp.ggcf.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">국립중앙박물관 — 아름다움을 나누는 마음 — 새로 맞이한 기증유물전 3</div><div class="ex-meta">용산 · 2026-11-23–2027-03-28 · 월·화·목·금·일 10:00–18:00, 수·토 10:00–21:00 (30분 전 마감) · 서울 용산구 서빙고로 137</div></li>
+<li class="ex-item"><div class="ex-title">퐁피두센터 한화 — 샤갈, 너머의 여정</div><div class="ex-meta">기타 · 마르크 샤갈 (Marc Chagall) · 2026-11-24–2027-03-28 · 화·목·금·일 10:00–18:00, 수·토 10:00–21:00 (월 휴관, 30분 전 마감) · 서울 영등포구 63로 50 63빌딩 별관</div></li>
+<li class="ex-item"><div class="ex-title">예술의전당 한가람미술관 — 다비드 자맹: 자유로이, 해방되어</div><div class="ex-meta">기타 · 다비드 자맹 (David Jamin) · 2026-12-10–2027-03-28 · 화–일 10:00–19:00 (입장 마감 18:30, 월 휴관; 단 본관 1~3층은 2025-10-02~2026-12-31 리모델링 휴관) · 서울 서초구 남부순환로 2406 <a href="https://www.sac.or.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">퐁피두센터 한화 — 레픽 아나돌, 기계 기억: 우주</div><div class="ex-meta">기타 · 레픽 아나돌 (Refik Anadol) · 2026-12-12–2027-03-28 · 화·목·금·일 10:00–18:00, 수·토 10:00–21:00 (월 휴관, 30분 전 마감) · 서울 영등포구 63로 50 63빌딩 별관</div></li>
+<li class="ex-item"><div class="ex-title">국립중앙박물관 — 마리 앙투아네트 스타일</div><div class="ex-meta">용산 · 2026-12-18–2027-03-31 · 월·화·목·금·일 10:00–18:00, 수·토 10:00–21:00 (30분 전 마감) · 서울 용산구 서빙고로 137</div></li>
+<li class="ex-item"><div class="ex-title">서울시립 사진미술관 — 눈을 감으면</div><div class="ex-meta">기타 · 2026-12-18–2027-04-04 · 화–금 10:00–20:00, 토·일·공휴일(동절기 11~2월) 10:00–18:00 (입장 마감 1시간 전, 월·1/1 휴관) · 서울 도봉구 마들로13길 68 <a href="https://sema.seoul.go.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">국립현대미술관 서울 — 읽기의 기술</div><div class="ex-meta">삼청 · 2026-11-27–2027-04-11 · 10:00–18:00, 수·토 10:00–21:00(18시 이후 무료) · 서울 종로구 삼청로 30</div></li>
+<li class="ex-item"><div class="ex-title">서울시립 남서울미술관 — 적응의 역학</div><div class="ex-meta">기타 · 2026-12-09–2027-04-11 · 화–금 10:00–20:00, 토·일·공휴일 10:00–18:00 (입장 마감 1시간 전, 월·1/1 휴관) · 서울 관악구 남부순환로 2076 <a href="https://sema.seoul.go.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">국립중앙박물관 — 모던 아트의 탄생 — 스위스 쿤스트하우스 취리히 소장품 특별전</div><div class="ex-meta">용산 · 클로드 모네, 앙리 마티스, 파블로 피카소, 알베르토 자코메티, 르네 마그리트 등 · 2026-11-27–2027-04-18 · 월·화·목·금·일 10:00–18:00, 수·토 10:00–21:00 (30분 전 마감) · 서울 용산구 서빙고로 137</div></li>
+<li class="ex-item"><div class="ex-title">국립현대미술관 덕수궁 — 파리의 이방인</div><div class="ex-meta">기타 · 국립현대미술관 덕수궁 기획전 · 2026-12-17–2027-05-09 · 화–일 10:00–18:00, 수·토 10:00–21:00 (월 휴관) · 서울 중구 세종대로 99 (덕수궁 내)</div></li>
+<li class="ex-item"><div class="ex-title">서울시립 북서울미술관 — 권병준: 내 마음속에 너는</div><div class="ex-meta">기타 · 권병준 · 2026-06-11–2027-05-16 · 화–목 10:00–20:00, 금 10:00–21:00, 토·일·공휴일(동절기 11~2월) 10:00–18:00 (입장 마감 1시간 전, 월·1/1 휴관) · 서울 노원구 동일로 1238 <a href="https://sema.seoul.go.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">대림미술관 — DCF COLLECTION: 대림문화재단 소장품전</div><div class="ex-meta">서촌 · 대림문화재단 소장품 · 2026-10-30–2027-05-30 · 화–금·일 11:00–18:00 (입장 마감 17:00), 토 11:00–20:00 (입장 마감 19:00), 월 휴관 · 서울 종로구 자하문로4길 21 <a href="https://www.daelimmuseum.org" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">디뮤지엄 — 취향가옥 3: The Collectors</div><div class="ex-meta">성수 · 2026-12-19–2027-06-27 · 화–일 11:00–18:00 (입장 마감 17:00, 월·1/1·설 연휴 휴관) · 서울 성동구 왕십리로 83-21 <a href="https://www.daelimmuseum.org/dmuseum" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">서울공예박물관 — 공예협력전시: 안동별궁, 시간의 겹</div><div class="ex-meta">삼청 · 2026-04-28–2027-08-29 · 화–일 10:00–18:00 (입장 마감 17:30, 월·1/1 휴관; 아카이브실은 화–금 10:00–17:30) · 서울 종로구 율곡로3길 4 <a href="https://craftmuseum.seoul.go.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">국립현대미술관 과천 — 과천관 40주년 프로젝트: 빛의 상상들</div><div class="ex-meta">근교 · 2026-07-10–2027-10-31 · 화–일 10:00–18:00 (월·1/1 휴관) · 경기 과천시 광명로 313 <a href="https://www.mmca.go.kr/visitingInfo/gwacheonInfo.do" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">DDP 디자인뮤지엄 — [DDP in situ 2026] Pink Flow</div><div class="ex-meta">을지로 · 박수이 · 2026-11-02–2027-12-31 · 월–일 10:00–20:00 (입장 마감 19:00; 1/1·설/추석 당일 및 전시 교체기 휴관, 개별 전시별 상이) · 서울 중구 을지로 281 <a href="https://www.ddp.or.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">DDP 디자인뮤지엄 — [DDP in situ 2026] 여유 / Break</div><div class="ex-meta">을지로 · SUPERFICTION 등 · 2026-11-02–2027-12-31 · 월–일 10:00–20:00 (입장 마감 19:00; 1/1·설/추석 당일 및 전시 교체기 휴관, 개별 전시별 상이) · 서울 중구 을지로 281 <a href="https://www.ddp.or.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">국립현대미술관 과천 — MMCA 과천 상설전: 한국근현대미술 I·II</div><div class="ex-meta">근교 · 한국 근현대 미술가 · 화–일 10:00–18:00 (월·1/1 휴관) · 경기 과천시 광명로 313 <a href="https://www.mmca.go.kr/visitingInfo/gwacheonInfo.do" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">서울시립 남서울미술관 — 권진규의 영원한 집</div><div class="ex-meta">기타 · 권진규 · 화–금 10:00–20:00, 토·일·공휴일 10:00–18:00 (입장 마감 1시간 전, 월·1/1 휴관) · 서울 관악구 남부순환로 2076 <a href="https://sema.seoul.go.kr" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">뮤지엄 산 — 상설전 · 제임스 터렐관 · 안토니 곰리관</div><div class="ex-meta">근교 · 제임스 터렐 · 안토니 곰리 · 페이퍼갤러리 · 2026-01-01 · 화–일 10:00–18:00 (입장 마감 17:00, 월 휴관) · 강원특별자치도 원주시 지정면 오크밸리2길 260 <a href="https://www.museumsan.org" rel="noopener noreferrer">공식 안내</a></div></li>
+<li class="ex-item"><div class="ex-title">리움미술관 — 김수자 개인전 (가제)</div><div class="ex-meta">한남 · 김수자 · 2027-09-11 · 10:00–18:00 · 서울 용산구 이태원로55길 60-16</div></li></ul>
 
       <div class="suggest-bar" id="suggestBar">
         <div class="suggest-copy">
