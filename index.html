@@ -1484,8 +1484,8 @@ button, input, textarea, select {
   padding-bottom: 36px;
 }
 
-/* Desktop 2-column layout (>= 900px) */
-@media (min-width: 900px) {
+/* Desktop 2-column layout (>= 900px and >= 520px height so large phones in landscape stay single-column) */
+@media (min-width: 900px) and (min-height: 520px) {
   .topbar {
     padding: 32px 32px 16px;
   }
@@ -1532,6 +1532,242 @@ button, input, textarea, select {
   .mobile-dock,
   .back-btn {
     display: none !important;
+  }
+}
+
+/* Phone landscape compact mode (short viewport height <= 519px, wide enough to exclude portrait soft keyboards) */
+@media (min-width: 560px) and (max-height: 519px) and (orientation: landscape) {
+  .topbar {
+    padding: 8px max(20px, env(safe-area-inset-right, 0px)) 4px max(20px, env(safe-area-inset-left, 0px));
+  }
+
+  .page-title {
+    font-size: 20px;
+  }
+
+  .page-sub {
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .workspace {
+    padding: 4px max(20px, env(safe-area-inset-right, 0px)) 72px max(20px, env(safe-area-inset-left, 0px));
+  }
+
+  .app[data-view="route"] .workspace {
+    padding-bottom: 32px;
+  }
+
+  .search-wrap {
+    margin: 0 0 8px;
+  }
+
+  .search-input {
+    height: 34px;
+    font-size: 13.5px;
+  }
+
+  .section-label {
+    font-size: 11.5px;
+    line-height: 1.3;
+  }
+
+  .region-tabs {
+    margin: 4px 0 8px;
+    gap: 6px;
+  }
+
+  .region-tab {
+    padding: 4px 11px;
+    font-size: 12.5px;
+  }
+
+  .region-tab .tab-count {
+    font-size: 11.5px;
+  }
+
+  .filter-bar {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin: 0 0 8px;
+  }
+
+  .day-filter-group {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    gap: 4px;
+  }
+
+  .day-pills {
+    gap: 5px;
+  }
+
+  .day-pill {
+    padding: 4px 9px;
+    font-size: 12px;
+  }
+
+  .type-row {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .type-pills {
+    gap: 5px;
+  }
+
+  .filter-pill {
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+
+  .open-only-toggle {
+    font-size: 12px;
+  }
+
+  .list-header {
+    padding-bottom: 5px;
+  }
+
+  .ex-btn {
+    padding: 10px 4px;
+  }
+
+  /* Slim single-row bottom dock */
+  .mobile-dock {
+    padding: 7px max(20px, env(safe-area-inset-right, 0px)) calc(7px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+  }
+
+  .mobile-dock-inner {
+    max-width: 1080px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mobile-dock .mobile-origin-row {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .mobile-dock .origin-input {
+    height: 38px;
+    font-size: 13.5px;
+  }
+
+  .mobile-dock .primary-cta {
+    width: auto;
+    flex: 0 0 auto;
+    min-width: 164px;
+    height: 38px;
+    margin-top: 0;
+    padding: 0 18px;
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+
+  /* Matching single-row controls in route view */
+  .route-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 10px;
+    row-gap: 4px;
+    align-items: center;
+  }
+
+  .route-controls .field-label {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+
+  .route-controls .origin-input {
+    height: 38px;
+    font-size: 13.5px;
+  }
+
+  .route-controls .primary-cta {
+    width: auto;
+    min-width: 164px;
+    height: 38px;
+    margin-top: 0;
+    padding: 0 18px;
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+
+  .route-result {
+    margin-top: 14px;
+  }
+
+  .site-footer {
+    padding: 14px max(20px, env(safe-area-inset-right, 0px)) 74px max(20px, env(safe-area-inset-left, 0px));
+  }
+
+  .app[data-view="route"] .site-footer {
+    padding-bottom: 24px;
+  }
+
+  .toast {
+    bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .app[data-view="route"] .toast {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Keep suggestion modal unclipped on short landscape heights */
+  .modal-backdrop {
+    padding: 10px 16px;
+    overflow-y: auto;
+  }
+
+  .modal-card {
+    max-width: 520px;
+    max-height: calc(100dvh - 20px);
+    overflow-y: auto;
+    padding: 14px 18px;
+  }
+
+  .modal-title {
+    font-size: 15.5px;
+    margin-bottom: 3px;
+  }
+
+  .modal-sub {
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+
+  .seg-tabs {
+    margin-bottom: 10px;
+  }
+
+  .seg-btn {
+    padding: 7px 8px;
+  }
+
+  .modal-label {
+    margin: 7px 0 4px;
+  }
+
+  .modal-input,
+  .modal-textarea {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+
+  .modal-textarea {
+    min-height: 48px;
+    max-height: 64px;
+  }
+
+  .modal-actions {
+    margin-top: 10px;
   }
 }
 
@@ -1604,17 +1840,7 @@ button, input, textarea, select {
         <button type="button" class="text-btn" id="clearSelectionBtn" hidden>선택 비우기</button>
       </div>
 
-      <ul class="exhibition-list" id="exhibitionList" aria-label="마감 임박순 전시 목록"><li class="ex-item ex-seo-summary" data-nosnippet><div class="ex-title">서울·근교 미술관·갤러리 111곳 전시 목록</div><div class="ex-meta">진행 중·예정 전시 122건 · 주요 권역: 삼청 27건, 한남 26건, 근교 12건, 용산 9건, 부암 7건, 청담 6건, 을지로 5건, 서촌 4건, 평창 4건, 성수 2건</div></li>
-<li class="ex-item"><div class="ex-title">화이트큐브 서울 — African Still Life</div><div class="ex-meta">청담 · 시어스터 게이츠 · 2026-11-04–2026-12-18 · 10:00–18:00 · 서울 강남구 도산대로45길 6</div></li>
-<li class="ex-item"><div class="ex-title">갤러리에스피 — 연옥의 사물들 · Objects of Purgatory</div><div class="ex-meta">한남 · 잭슨홍 · Jackson Hong · 2026-11-05–2026-12-18 · 화–토 10:00–18:00 · 일요일 예약 시 · 서울 용산구 회나무로44가길 30 1층</div></li>
-<li class="ex-item"><div class="ex-title">갤러리신라 서울 — 기획 그룹전</div><div class="ex-meta">한남 · 곽인식·귄터 움버그·니콜라 샤르동·로버트 배리·리차드 롱·리차드 세라·베르나르 오베르탱·아키오 이가라시 · 2026-11-13–2026-12-18 · 수–토 12:00–19:00 · 서울 용산구 보광로60길 11</div></li>
-<li class="ex-item"><div class="ex-title">아뜰리에 아키 — 형태의 사이 Between Forms</div><div class="ex-meta">성수 · 정그림·진지현·최유성 · 2026-11-05–2026-12-19 · 월–토 10:00–19:00, 일 휴관 · 서울 성동구 서울숲2길 32-14 갤러리아포레 1층·지하1층</div></li>
-<li class="ex-item"><div class="ex-title">초이앤초이 갤러리 — 정원으로의 회귀 A Garden of Earthly Delights</div><div class="ex-meta">연남·연희 · 23인 단체전 · 2026-11-14–2026-12-19 · 화–토 10:00–18:00, 공휴일 휴관 · 서울 서대문구 연희로11가길 48-10</div></li>
-<li class="ex-item"><div class="ex-title">스페이스 소 — 여름, 가위, 숨구멍</div><div class="ex-meta">부암 · 최수앙 · 2026-11-20–2026-12-19 · 화–토 11:00–19:00, 일·월 휴무 · 서울특별시 종로구 자하문로 242 5층</div></li>
-<li class="ex-item"><div class="ex-title">EDIT Projects 에디트프로젝트 — The Nature of Things</div><div class="ex-meta">한남 · 로베르트 엘프겐, 우고 론디노네, 이배, 유남권 · 2026-11-25–2026-12-19 · 11:00–18:00 · 서울 용산구 회나무로44길 52</div></li>
-<li class="ex-item"><div class="ex-title">누크갤러리 · nook gallery — 그게 더 아름답고 따뜻하다 · The Beautiful and Warm Way</div><div class="ex-meta">부암 · 노석미 · 정선우 · 2026-11-26–2026-12-19 · 화–토 11:00–18:00 · 서울 종로구 평창34길 8-3</div></li>
-<li class="ex-item"><div class="ex-title">스페이스 씨 · 코리아나미술관 — 입안의 말비늘: 소노글리픽 스코어</div><div class="ex-meta">청담 · 김온 · 2026-12-11–2026-12-19 · 10:30–18:00 · 서울 강남구 언주로 827 스페이스 씨</div></li>
-<li class="ex-item"><div class="ex-title">더레퍼런스 · The Reference — 복고 사생</div><div class="ex-meta">서촌 · 최형준 · 2026-12-17–2026-12-19 · 전시별 유동 운영 (방문 전 the-ref.kr 확인) · 서울 종로구 자하문로24길 44</div></li>
+      <ul class="exhibition-list" id="exhibitionList" aria-label="마감 임박순 전시 목록"><li class="ex-item ex-seo-summary" data-nosnippet><div class="ex-title">서울·근교 미술관·갤러리 111곳 전시 목록</div><div class="ex-meta">진행 중·예정 전시 112건 · 주요 권역: 삼청 27건, 한남 23건, 근교 12건, 용산 9건, 부암 5건, 을지로 5건, 청담 4건, 평창 4건, 서촌 3건, 성수 1건</div></li>
 <li class="ex-item"><div class="ex-title">서울시립 사진미술관 — 포토 디스커버리 프로젝트: 기계적 시선: 접촉하여 보기</div><div class="ex-meta">기타 · 2026-10-28–2026-12-20 · 화–금 10:00–20:00, 토·일·공휴일(동절기 11~2월) 10:00–18:00 (입장 마감 1시간 전, 월·1/1 휴관) · 서울 도봉구 마들로13길 68 <a href="https://sema.seoul.go.kr" rel="noopener noreferrer">공식 안내</a></div></li>
 <li class="ex-item"><div class="ex-title">갤러리현대 — (no)thing</div><div class="ex-meta">삼청 · 이명호 · 2026-10-29–2026-12-20 · 10:00–18:00 · 서울 종로구 삼청로 14</div></li>
 <li class="ex-item"><div class="ex-title">엔에이 · N/A — Mouth to Mouth</div><div class="ex-meta">을지로 · LESS · Hyunjin Song Lee · Yonsok Yi · Jeong-ui Yun · 2026-11-20–2026-12-20 · 목–토 12:00–19:00, 일 14:00–19:00, 수 사전예약제 (월·화 휴관) · 서울 중구 창경궁로5길 27</div></li>
@@ -3339,6 +3565,28 @@ if(root)root.ExhibitionOptimizer=api;
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
+  const DESKTOP_LAYOUT_QUERY = '(min-width: 900px) and (min-height: 520px)';
+  function isDesktopLayout() {
+    if (typeof window.matchMedia === 'function') {
+      return window.matchMedia(DESKTOP_LAYOUT_QUERY).matches;
+    }
+    return window.innerWidth >= 900 && window.innerHeight >= 520;
+  }
+
+  if (typeof window.matchMedia === 'function') {
+    const desktopMql = window.matchMedia(DESKTOP_LAYOUT_QUERY);
+    const syncDesktopView = e => {
+      if (e.matches && appEl.dataset.view === 'route') {
+        setView('list');
+      }
+    };
+    if (typeof desktopMql.addEventListener === 'function') {
+      desktopMql.addEventListener('change', syncDesktopView);
+    } else if (typeof desktopMql.addListener === 'function') {
+      desktopMql.addListener(syncDesktopView);
+    }
+  }
+
   // Events
   let searchTrackTimer = null;
   let lastTrackedSearch = '';
@@ -3506,7 +3754,7 @@ if(root)root.ExhibitionOptimizer=api;
         e.preventDefault();
         computeRoute();
         trackRouteBuild('origin_enter');
-        if (window.innerWidth < 900) setView('route');
+        if (!isDesktopLayout()) setView('route');
       }
     });
   });
@@ -3779,7 +4027,7 @@ if(root)root.ExhibitionOptimizer=api;
       has_origin: Boolean(state.originText.trim()),
       visit_day: state.visitDay
     });
-    if (window.innerWidth < 900) setView('route');
+    if (!isDesktopLayout()) setView('route');
   } else {
     renderTabs();
     renderList();
