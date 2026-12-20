@@ -29,7 +29,7 @@
 <meta name="twitter:description" content="서울·근교 전시를 마감 임박순으로 고르고 도보 동선까지 짜는 전시 지도.">
 <meta name="twitter:image" content="https://art.soulace.me/og-image.png">
 <meta name="naver-site-verification" content="bfdcf85afae83c10b361aa38c7f422a39e6adad7">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://art.soulace.me/#website","url":"https://art.soulace.me/","name":"전시길","alternateName":["art.soulace.me","서울 전시 지도"],"inLanguage":"ko-KR","description":"서울·근교 전시를 마감 임박순으로 고르고 도보 동선까지 짜는 전시 지도."},{"@type":"WebApplication","@id":"https://art.soulace.me/#webapp","url":"https://art.soulace.me/","name":"전시길","description":"서울·근교 전시를 마감 임박순으로 고르고 도보 동선까지 짜는 전시 지도.","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"areaServed":{"@type":"Place","name":"서울 및 수도권 근교"},"featureList":["방문일 기준 휴관·개관 자동 필터링","마감 임박순 서울·근교 미술관 및 갤러리 전시 목록","출발역 기준 도보 최단 동선 계산 및 네이버 지도 연동","코스 링크 공유 및 신규 전시·갤러리 제안"],"image":"https://art.soulace.me/og-image.png"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://art.soulace.me/#website","url":"https://art.soulace.me/","name":"전시길","alternateName":["art.soulace.me","서울 전시 지도"],"inLanguage":"ko-KR","description":"서울·근교 전시를 마감 임박순으로 고르고 도보 동선까지 짜는 전시 지도."},{"@type":"WebApplication","@id":"https://art.soulace.me/#webapp","url":"https://art.soulace.me/","name":"전시길","description":"서울·근교 전시를 마감 임박순으로 고르고 도보 동선까지 짜는 전시 지도.","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"areaServed":{"@type":"Place","name":"서울 및 수도권 근교"},"featureList":["방문일 기준 휴관·개관 자동 필터링","현재 위치·역·공간 기준 내 근처 전시 거리순 탐색","마감 임박순 서울·근교 미술관 및 갤러리 전시 목록","출발역 기준 도보 최단 동선 계산 및 네이버 지도 연동","코스 링크 공유 및 신규 전시·갤러리 제안"],"image":"https://art.soulace.me/og-image.png"}]}</script>
 <script>
 (function(){
   if (location.hostname !== "art.soulace.me") return;
@@ -1771,6 +1771,299 @@ button, input, textarea, select {
   }
 }
 
+/* === Nearby Tab & Reference Bar === */
+.region-tab .tab-pin-icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: -1px;
+}
+
+.nearby-bar[hidden] {
+  display: none;
+}
+
+.nearby-bar {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nearby-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nearby-ref-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.nearby-ref-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.nearby-ref-label {
+  color: var(--ink-secondary);
+  font-weight: 400;
+}
+
+.nearby-ref-label[hidden] {
+  display: none;
+}
+
+.nearby-ref-name {
+  font-weight: 600;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.nearby-ref-tag {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.nearby-ref-tag:empty {
+  display: none;
+}
+
+.nearby-bar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.nearby-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.nearby-action-btn:hover {
+  border-color: var(--ink);
+}
+
+.nearby-action-btn.is-gps {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.nearby-action-btn.is-gps:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.nearby-action-btn.is-open {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+
+.nearby-action-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.nearby-status-msg {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+  word-break: keep-all;
+}
+
+.nearby-status-msg[hidden] {
+  display: none;
+}
+
+.nearby-picker[hidden] {
+  display: none;
+}
+
+.nearby-picker {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nearby-picker-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 32px 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--bg);
+  font-size: 13px;
+  color: var(--ink);
+  outline: none;
+}
+
+.nearby-picker-input:focus {
+  border-color: var(--ink);
+}
+
+.nearby-picker-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.nearby-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.nearby-chip {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.12s ease;
+}
+
+.nearby-chip:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.nearby-chip.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+
+.nearby-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.nearby-results[hidden] {
+  display: none;
+}
+
+.nearby-result-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  text-align: left;
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.nearby-results li:last-child .nearby-result-btn {
+  border-bottom: none;
+}
+
+.nearby-result-btn:hover {
+  background: var(--surface-subtle);
+}
+
+.nearby-result-empty {
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.nearby-result-kind {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Distance Badge on Exhibition Row (Nearby mode only) */
+.ex-dist-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+  flex-wrap: wrap;
+}
+
+.ex-dist-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1.5px 7px;
+  border-radius: var(--radius-pill);
+  background: #f3f4f6;
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ex-dist-badge.is-here {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.ex-dist-badge.is-far {
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+@media (min-width: 560px) and (max-height: 519px) and (orientation: landscape) {
+  .nearby-bar {
+    margin: 0 0 8px;
+    padding: 7px 10px;
+    gap: 6px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1832,6 +2125,40 @@ button, input, textarea, select {
             <input type="checkbox" id="openOnlyToggle" checked>
             <span>문 연 곳만</span>
           </label>
+        </div>
+      </div>
+
+      <div class="nearby-bar" id="nearbyBar" hidden aria-label="내 근처 기준 위치">
+        <div class="nearby-bar-row">
+          <div class="nearby-ref-info">
+            <svg class="nearby-ref-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1.5C5.24 1.5 3 3.74 3 6.5c0 3.64 4.35 7.42 4.54 7.58a.7.7 0 0 0 .92 0C8.65 13.92 13 10.14 13 6.5 13 3.74 10.76 1.5 8 1.5Zm0 6.75a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5Z" fill="currentColor"/>
+            </svg>
+            <span class="nearby-ref-label" id="nearbyRefLabel">기준:</span>
+            <span class="nearby-ref-name" id="nearbyRefName">기준 위치를 선택해 주세요</span>
+            <span class="nearby-ref-tag" id="nearbyRefTag"></span>
+          </div>
+          <div class="nearby-bar-actions">
+            <button type="button" class="nearby-action-btn is-gps" id="nearbyGpsBtn">내 위치</button>
+            <button type="button" class="nearby-action-btn" id="nearbyChangeBtn" aria-expanded="false">기준 바꾸기</button>
+          </div>
+        </div>
+        <p class="nearby-status-msg" id="nearbyStatusMsg" hidden></p>
+        <div class="nearby-picker" id="nearbyPicker" hidden>
+          <div class="input-row">
+            <input
+              type="search"
+              id="nearbySearchInput"
+              class="nearby-picker-input"
+              placeholder="역 이름 · 전시 공간 검색 (예: 안국역, 리움, 한강진역)"
+              autocomplete="off"
+              enterkeyhint="search"
+              aria-label="기준 장소 검색"
+            >
+            <button type="button" class="input-clear" id="nearbySearchClearBtn" aria-label="검색어 지우기" hidden>×</button>
+          </div>
+          <div class="nearby-quick-chips" id="nearbyQuickChips" aria-label="주요 기준 장소"></div>
+          <ul class="nearby-results" id="nearbyResults" hidden aria-label="기준 장소 검색 결과"></ul>
         </div>
       </div>
 
@@ -2392,8 +2719,9 @@ if(root)root.ExhibitionOptimizer=api;
     '평창동주민센터': { name: '평창동주민센터', lat: 37.6064, lon: 126.9682 }
   };
 
-  // Public region tab mapping ('전체' first)
+  // Public region tab mapping ('내 근처' mode tab first, '전체' default active)
   const REGION_TAB_DEFS = [
+    { id: 'NEARBY', label: '내 근처', members: null, isNearby: true },
     { id: 'ALL', label: '전체', members: null },
     { id: '삼청·서촌', label: '삼청·서촌', members: ['삼청', '서촌'] },
     { id: '한남', label: '한남', members: ['한남'] },
@@ -2447,7 +2775,11 @@ if(root)root.ExhibitionOptimizer=api;
     useTiming: false,
     arrival: '14:00',
     dwell: 35,
-    lastRoute: null
+    lastRoute: null,
+    nearbyRef: null, // { type: 'gps'|'place', name, lat, lon, venueId }
+    nearbyPickerOpen: false,
+    nearbyStatusMsg: '',
+    nearbyGpsLoading: false
   };
 
   function getActiveExhibitions(dayIso) {
@@ -2510,6 +2842,18 @@ if(root)root.ExhibitionOptimizer=api;
   const toastEl = $('toast');
   const toastTextEl = $('toastText');
   const toastActionEl = $('toastAction');
+  const nearbyBarEl = $('nearbyBar');
+  const nearbyRefLabelEl = $('nearbyRefLabel');
+  const nearbyRefNameEl = $('nearbyRefName');
+  const nearbyRefTagEl = $('nearbyRefTag');
+  const nearbyGpsBtn = $('nearbyGpsBtn');
+  const nearbyChangeBtn = $('nearbyChangeBtn');
+  const nearbyStatusMsgEl = $('nearbyStatusMsg');
+  const nearbyPickerEl = $('nearbyPicker');
+  const nearbySearchInput = $('nearbySearchInput');
+  const nearbySearchClearBtn = $('nearbySearchClearBtn');
+  const nearbyQuickChipsEl = $('nearbyQuickChips');
+  const nearbyResultsEl = $('nearbyResults');
 
   // Toast helper (4s auto-hide + optional Undo callback)
   let toastTimer = null;
@@ -2662,6 +3006,258 @@ if(root)root.ExhibitionOptimizer=api;
     const km = haversineKm(coordA.lat, coordA.lon, coordB.lat, coordB.lon) * DETOUR_FACTOR;
     const seconds = Math.round((km / WALKING_SPEED_KMH) * 3600);
     return { km, seconds };
+  }
+
+  const NEARBY_QUICK_PICKS = [
+    { kind: 'station', key: '안국역', label: '안국역' },
+    { kind: 'station', key: '한강진역', label: '한강진역' },
+    { kind: 'station', key: '을지로3가역', label: '을지로3가역' },
+    { kind: 'station', key: '성수역', label: '성수역' },
+    { kind: 'venue', id: 'leeum', label: '리움미술관' }
+  ];
+
+  function isNearbyModeActive() {
+    return state.activeRegion === 'NEARBY' && !state.searchQuery.trim();
+  }
+
+  function distanceFromNearbyRef(v) {
+    if (!state.nearbyRef || !v || !v.coordinates || v.coordinates.lat == null || v.coordinates.lon == null) {
+      return null;
+    }
+    if (state.nearbyRef.venueId && v.id === state.nearbyRef.venueId) {
+      return { km: 0, seconds: 0, isHere: true };
+    }
+    const est = walkingEstimate(state.nearbyRef, v.coordinates);
+    return { km: est.km, seconds: est.seconds, isHere: est.km < 0.04 };
+  }
+
+  function formatNearbyDistanceBadge(dist) {
+    if (!dist) return '';
+    if (dist.isHere) {
+      return '<span class="ex-dist-badge is-here">지금 여기</span>';
+    }
+    if (dist.km < LONG_LEG_KM) {
+      const mins = legWalkMinutes(dist.seconds);
+      return `<span class="ex-dist-badge">도보 ${formatMinsLabel(mins)} · ${formatKm(dist.km)}</span>`;
+    }
+    return `<span class="ex-dist-badge is-far">약 ${formatKm(dist.km)}</span>`;
+  }
+
+  function searchNearbyPlaces(query) {
+    const q = query.trim().replace(/\s+/g, '').toLowerCase();
+    if (!q) return [];
+    const results = [];
+    const seen = new Set();
+
+    // 1. Registered venues first
+    for (const v of DATA.venues || []) {
+      if (!v.coordinates || v.coordinates.lat == null || v.coordinates.lon == null) continue;
+      const targets = [v.name, v.region, ...(v.aliases || [])].filter(Boolean);
+      const exact = targets.some(t => t.replace(/\s+/g, '').toLowerCase() === q);
+      const partial = exact || targets.some(t => t.replace(/\s+/g, '').toLowerCase().includes(q));
+      if (partial) {
+        const key = 'v:' + v.id;
+        if (!seen.has(key)) {
+          seen.add(key);
+          results.push({
+            score: exact ? 0 : 1,
+            kind: 'venue',
+            kindLabel: `${v.region || '전시 공간'} · 공간`,
+            name: v.name,
+            lat: v.coordinates.lat,
+            lon: v.coordinates.lon,
+            venueId: v.id
+          });
+        }
+      }
+    }
+
+    // 2. Built-in stations & hubs
+    for (const [k, st] of Object.entries(SEOUL_STATIONS)) {
+      const kn = k.replace(/\s+/g, '').toLowerCase();
+      const sn = st.name.replace(/\s+/g, '').toLowerCase();
+      const exact = kn === q || sn === q || kn === q + '역';
+      const partial = exact || kn.includes(q) || sn.includes(q);
+      if (partial) {
+        const key = 's:' + st.name;
+        if (!seen.has(key)) {
+          seen.add(key);
+          results.push({
+            score: exact ? 0 : 2,
+            kind: 'station',
+            kindLabel: '지하철 · 거점',
+            name: st.name,
+            lat: st.lat,
+            lon: st.lon,
+            venueId: null
+          });
+        }
+      }
+    }
+
+    results.sort((a, b) => a.score - b.score || a.name.localeCompare(b.name, 'ko'));
+    return results.slice(0, 8);
+  }
+
+  function setNearbyRef(ref, statusMsg, trackMethod) {
+    state.nearbyRef = ref;
+    state.nearbyStatusMsg = statusMsg || '';
+    state.nearbyPickerOpen = false;
+    if (nearbySearchInput) nearbySearchInput.value = '';
+    if (nearbySearchClearBtn) nearbySearchClearBtn.hidden = true;
+    if (trackMethod) {
+      track('nearby_set_ref', {
+        method: trackMethod,
+        place_kind: ref.type === 'gps' ? 'gps' : (ref.venueId ? 'venue' : 'station')
+      });
+    }
+    renderNearbyBar();
+    updateOriginPlaceholders();
+    if (state.lastRoute && state.selectedExIds.length > 0 && !state.originText.trim()) {
+      computeRoute();
+    } else {
+      renderList();
+    }
+  }
+
+  function requestGpsLocation() {
+    if (state.nearbyGpsLoading) return;
+    if (!navigator.geolocation || !window.isSecureContext) {
+      state.nearbyStatusMsg = '현재 위치 기능을 쓸 수 없는 환경이에요. 아래에서 가까운 역이나 전시 공간으로 기준을 골라 보세요.';
+      state.nearbyPickerOpen = true;
+      track('nearby_gps_error', { reason: window.isSecureContext ? 'unsupported' : 'insecure' });
+      renderNearbyBar();
+      return;
+    }
+    state.nearbyGpsLoading = true;
+    state.nearbyStatusMsg = '현재 위치를 확인하고 있어요…';
+    renderNearbyBar();
+    renderList();
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        state.nearbyGpsLoading = false;
+        setNearbyRef({
+          type: 'gps',
+          name: '내 위치',
+          lat: pos.coords.latitude,
+          lon: pos.coords.longitude,
+          venueId: null
+        }, '', 'gps');
+        if (isNearbyModeActive()) {
+          showToast('현재 위치 기준으로 가까운 전시를 정렬했어요.');
+        }
+      },
+      err => {
+        state.nearbyGpsLoading = false;
+        const denied = Boolean(err && err.code === 1);
+        const reason = denied
+          ? '위치 권한이 꺼져 있어 현재 위치를 불러오지 못했어요.'
+          : '현재 위치를 확인하지 못했어요.';
+        track('nearby_gps_error', { reason: denied ? 'denied' : 'unavailable' });
+        if (isNearbyModeActive()) {
+          state.nearbyStatusMsg = `${reason} 아래에서 가까운 역이나 전시 공간으로 기준을 골라 보세요.`;
+          state.nearbyPickerOpen = true;
+          renderNearbyBar();
+          renderList();
+        }
+      },
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
+    );
+  }
+
+  function updateOriginPlaceholders() {
+    const defaultPh = '역 이름·공간명 (예: 한강진역 · 비우면 최적 위치 자동 출발)';
+    const defaultMobilePh = '출발지 (예: 한강진역 · 비우면 최적 위치 자동 출발)';
+    if (isNearbyModeActive() && state.nearbyRef) {
+      const ph = `비우면 ‘${state.nearbyRef.name}’에서 자동 출발`;
+      if (originInput) originInput.placeholder = ph;
+      if (mobileOriginInput) mobileOriginInput.placeholder = ph;
+    } else {
+      if (originInput) originInput.placeholder = defaultPh;
+      if (mobileOriginInput) mobileOriginInput.placeholder = defaultMobilePh;
+    }
+  }
+
+  function renderNearbyQuickChips() {
+    if (!nearbyQuickChipsEl) return;
+    nearbyQuickChipsEl.innerHTML = NEARBY_QUICK_PICKS.map((item, idx) => {
+      const isCurrent = state.nearbyRef && (
+        (item.kind === 'venue' && state.nearbyRef.venueId === item.id) ||
+        (item.kind === 'station' && !state.nearbyRef.venueId && state.nearbyRef.name === item.label)
+      );
+      return `<button type="button" class="nearby-chip ${isCurrent ? 'is-active' : ''}" data-quick-idx="${idx}">${esc(item.label)}</button>`;
+    }).join('');
+  }
+
+  function renderNearbySearchResults() {
+    if (!nearbyResultsEl || !nearbySearchInput) return;
+    const q = nearbySearchInput.value.trim();
+    if (!q) {
+      nearbyResultsEl.hidden = true;
+      nearbyResultsEl.innerHTML = '';
+      nearbyResultsEl._matches = [];
+      return;
+    }
+    const matches = searchNearbyPlaces(q);
+    nearbyResultsEl._matches = matches;
+    if (!matches.length) {
+      nearbyResultsEl.hidden = false;
+      nearbyResultsEl.innerHTML = `<li class="nearby-result-empty">“${esc(q)}”에 맞는 역이나 전시 공간이 없어요.</li>`;
+      return;
+    }
+    nearbyResultsEl.hidden = false;
+    nearbyResultsEl.innerHTML = matches.map((m, idx) => `
+      <li>
+        <button type="button" class="nearby-result-btn" data-res-idx="${idx}">
+          <span>${esc(m.name)}</span>
+          <span class="nearby-result-kind">${esc(m.kindLabel)}</span>
+        </button>
+      </li>
+    `).join('');
+  }
+
+  function renderNearbyBar() {
+    if (!nearbyBarEl) return;
+    const active = isNearbyModeActive();
+    nearbyBarEl.hidden = !active;
+    if (!active) return;
+
+    const ref = state.nearbyRef;
+    if (nearbyRefLabelEl) nearbyRefLabelEl.hidden = !ref;
+    if (nearbyRefNameEl) {
+      nearbyRefNameEl.textContent = ref
+        ? ref.name
+        : state.nearbyGpsLoading
+          ? '현재 위치를 찾고 있어요…'
+          : '기준 위치를 선택해 주세요';
+    }
+    if (nearbyRefTagEl) {
+      nearbyRefTagEl.textContent = !ref
+        ? ''
+        : ref.type === 'gps'
+          ? '(현재 위치)'
+          : '(선택한 기준)';
+    }
+    if (nearbyGpsBtn) {
+      nearbyGpsBtn.disabled = state.nearbyGpsLoading;
+      nearbyGpsBtn.textContent = state.nearbyGpsLoading ? '확인 중…' : '내 위치';
+    }
+    if (nearbyChangeBtn) {
+      nearbyChangeBtn.classList.toggle('is-open', state.nearbyPickerOpen);
+      nearbyChangeBtn.setAttribute('aria-expanded', String(state.nearbyPickerOpen));
+      nearbyChangeBtn.textContent = state.nearbyPickerOpen ? '접기' : '기준 바꾸기';
+    }
+    if (nearbyStatusMsgEl) {
+      nearbyStatusMsgEl.hidden = !state.nearbyStatusMsg;
+      nearbyStatusMsgEl.textContent = state.nearbyStatusMsg;
+    }
+    if (nearbyPickerEl) {
+      nearbyPickerEl.hidden = !state.nearbyPickerOpen;
+      if (state.nearbyPickerOpen) {
+        renderNearbyQuickChips();
+        renderNearbySearchResults();
+      }
+    }
   }
 
   function resolveOrigin(rawText) {
@@ -2914,8 +3510,32 @@ if(root)root.ExhibitionOptimizer=api;
       return;
     }
 
-    const originInfo = resolveOrigin(state.originText);
-    const useSyntheticOrigin = originInfo.status === 'found';
+    let originInfo = resolveOrigin(state.originText);
+    let fixedVenueFromNearby = null;
+    if (originInfo.status === 'empty' && isNearbyModeActive() && state.nearbyRef) {
+      if (state.nearbyRef.venueId && venueIds.includes(state.nearbyRef.venueId)) {
+        fixedVenueFromNearby = state.nearbyRef.venueId;
+        originInfo = {
+          status: 'found',
+          name: state.nearbyRef.name,
+          lat: state.nearbyRef.lat,
+          lon: state.nearbyRef.lon,
+          source: 'nearby_venue',
+          autoFromNearby: true,
+          sameAsSelectedVenue: true
+        };
+      } else {
+        originInfo = {
+          status: 'found',
+          name: state.nearbyRef.name,
+          lat: state.nearbyRef.lat,
+          lon: state.nearbyRef.lon,
+          source: state.nearbyRef.type === 'gps' ? 'gps' : 'nearby_ref',
+          autoFromNearby: true
+        };
+      }
+    }
+    const useSyntheticOrigin = originInfo.status === 'found' && !fixedVenueFromNearby;
     const ORIGIN_ID = '__origin__';
 
     const ids = useSyntheticOrigin ? [ORIGIN_ID, ...venueIds] : [...venueIds];
@@ -2955,7 +3575,7 @@ if(root)root.ExhibitionOptimizer=api;
       ? subtractMinutes(safeArrival, safeDwell)
       : safeArrival;
 
-    const fixedStart = useSyntheticOrigin ? ORIGIN_ID : null;
+    const fixedStart = useSyntheticOrigin ? ORIGIN_ID : fixedVenueFromNearby;
 
     let result = null;
     let fallbackNote = '';
@@ -3079,6 +3699,8 @@ if(root)root.ExhibitionOptimizer=api;
     }
     if (state.originText.trim()) {
       url.searchParams.set('o', state.originText.trim());
+    } else if (state.lastRoute?.originInfo?.autoFromNearby && state.nearbyRef?.type === 'place' && state.nearbyRef.name) {
+      url.searchParams.set('o', state.nearbyRef.name);
     }
     if (state.visitDay !== TODAY_ISO) {
       url.searchParams.set('d', state.visitDay);
@@ -3203,7 +3825,7 @@ if(root)root.ExhibitionOptimizer=api;
       }
     });
 
-    if (state.activeRegion !== 'ALL' && (baseCounts[state.activeRegion] || 0) === 0) {
+    if (state.activeRegion !== 'ALL' && state.activeRegion !== 'NEARBY' && (baseCounts[state.activeRegion] || 0) === 0) {
       state.activeRegion = 'ALL';
     }
 
@@ -3216,10 +3838,25 @@ if(root)root.ExhibitionOptimizer=api;
         .filter(Boolean)
     );
 
+    const pinSvg = '<svg class="tab-pin-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5C5.24 1.5 3 3.74 3 6.5c0 3.64 4.35 7.42 4.54 7.58a.7.7 0 0 0 .92 0C8.65 13.92 13 10.14 13 6.5 13 3.74 10.76 1.5 8 1.5Zm0 6.75a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5Z" fill="currentColor"/></svg>';
     regionTabsEl.innerHTML = REGION_TAB_DEFS
-      .filter(def => def.id === 'ALL' || (baseCounts[def.id] || 0) > 0)
+      .filter(def => def.id === 'NEARBY' || def.id === 'ALL' || (baseCounts[def.id] || 0) > 0)
       .map(def => {
         const isSelected = state.activeRegion === def.id && !state.searchQuery.trim();
+        if (def.isNearby) {
+          return `
+            <button
+              type="button"
+              class="region-tab is-nearby-tab"
+              role="tab"
+              aria-selected="${isSelected}"
+              data-region="NEARBY"
+            >
+              ${pinSvg}
+              <span>${esc(def.label)}</span>
+            </button>
+          `;
+        }
         const hasPick = def.id !== 'ALL' && selectedTabIds.has(def.id);
         const cnt = counts[def.id] || 0;
         const isZero = cnt === 0;
@@ -3255,15 +3892,36 @@ if(root)root.ExhibitionOptimizer=api;
         ].filter(Boolean).join(' ').toLowerCase();
         return hay.includes(q);
       }
-      if (state.activeRegion !== 'ALL' && regionToTabId(v.region) !== state.activeRegion) {
+      if (state.activeRegion !== 'ALL' && state.activeRegion !== 'NEARBY' && regionToTabId(v.region) !== state.activeRegion) {
         return false;
       }
       return true;
     });
   }
 
+  function sortNearbyExhibitions(list) {
+    if (!isNearbyModeActive() || !state.nearbyRef) return list;
+    return [...list].sort((a, b) => {
+      const va = VENUES[a.venue_id];
+      const vb = VENUES[b.venue_id];
+      const da = distanceFromNearbyRef(va);
+      const db = distanceFromNearbyRef(vb);
+      const ka = da ? (da.isHere ? 0 : da.km) : 9999;
+      const kb = db ? (db.isHere ? 0 : db.km) : 9999;
+      if (Math.abs(ka - kb) > 0.005) return ka - kb;
+      const ea = a.end || '9999-99-99';
+      const eb = b.end || '9999-99-99';
+      if (ea !== eb) return ea.localeCompare(eb);
+      return (a.title || '').localeCompare(b.title || '', 'ko');
+    });
+  }
+
   function renderList() {
-    const visible = getFilteredExhibitions();
+    const nearbyActive = isNearbyModeActive();
+    renderNearbyBar();
+    updateOriginPlaceholders();
+    const rawVisible = getFilteredExhibitions();
+    const visible = nearbyActive && state.nearbyRef ? sortNearbyExhibitions(rawVisible) : rawVisible;
     const selCount = state.selectedExIds.length;
     const venueCount = getSelectedVenueIds().length;
     const wdKo = WEEKDAY_NAMES[weekdayOf(state.visitDay)];
@@ -3271,6 +3929,14 @@ if(root)root.ExhibitionOptimizer=api;
 
     if (q) {
       listCaption.textContent = `“${q}” 검색 결과 ${visible.length}건 (전체 지역)` + (selCount ? ` · ${venueCount}곳 선택됨` : '');
+    } else if (nearbyActive && state.nearbyRef) {
+      listCaption.textContent = selCount
+        ? `가까운 순 · ${venueCount}곳 선택됨`
+        : `가까운 순 · ${visible.length}건`;
+    } else if (nearbyActive) {
+      listCaption.textContent = state.nearbyGpsLoading
+        ? '현재 위치를 확인하고 있어요…'
+        : `기준 위치를 고르면 가까운 순으로 정렬돼요 · ${visible.length}건`;
     } else {
       listCaption.textContent = selCount
         ? `마감 임박순 · ${venueCount}곳 선택됨`
@@ -3313,10 +3979,11 @@ if(root)root.ExhibitionOptimizer=api;
         ? ex.artist.replace(/\s*·\s*/g, ', ')
         : '';
       const artistText = artistRaw ? ` — ${artistRaw}` : '';
-      const showRegion = state.activeRegion === 'ALL' || Boolean(q);
+      const showRegion = state.activeRegion === 'ALL' || nearbyActive || Boolean(q);
       const regionPrefix = showRegion ? `${v.region} · ` : '';
       const officialUrl = getOfficialUrl(ex, v);
       const shuttleUrl = v.shuttle_url || '';
+      const distBadgeHtml = nearbyActive && state.nearbyRef ? formatNearbyDistanceBadge(distanceFromNearbyRef(v)) : '';
 
       return `
         <li class="ex-row ${isSelected ? 'is-selected' : ''}">
@@ -3331,6 +3998,7 @@ if(root)root.ExhibitionOptimizer=api;
               badgeNum !== null ? badgeNum : String(idx + 1).padStart(2, '0')
             }</span>
             <span class="ex-main">
+              ${distBadgeHtml ? `<span class="ex-dist-row">${distBadgeHtml}</span>` : ''}
               <span class="ex-title">${esc(ex.title)}</span>
               <span class="ex-meta">
                 <span class="ex-venue-name">${esc(regionPrefix + v.name)}</span>${esc(artistText)}
@@ -3404,7 +4072,9 @@ if(root)root.ExhibitionOptimizer=api;
         </div>
       `;
     }
-    if (r.originInfo.status === 'not_found') {
+    if (r.originInfo.autoFromNearby) {
+      noticeHtml += `<div class="route-notice">내 근처 기준 위치(${esc(r.originInfo.name)})를 출발지로 자동 연결했어요.</div>`;
+    } else if (r.originInfo.status === 'not_found') {
       noticeHtml += `<div class="route-notice">“${esc(r.originInfo.query)}”의 좌표를 찾지 못해 선택한 곳 중 동선이 가장 짧은 ${esc(firstVenue.name)}에서 자동으로 시작해요.</div>`;
     } else if (r.originInfo.status === 'empty' && totalCount > 1) {
       noticeHtml += `<div class="route-notice">출발지를 비워 두어 선택한 곳 중 동선이 가장 짧은 ${esc(firstVenue.name)}에서 자동으로 시작해요.</div>`;
@@ -3625,12 +4295,23 @@ if(root)root.ExhibitionOptimizer=api;
   regionTabsEl.addEventListener('click', e => {
     const btn = e.target.closest('.region-tab');
     if (!btn) return;
+    const prevRegion = state.activeRegion;
     state.activeRegion = btn.dataset.region;
     track('select_region', { region: state.activeRegion });
     if (state.searchQuery) {
       state.searchQuery = '';
       if (searchInput) searchInput.value = '';
       if (searchClearBtn) searchClearBtn.hidden = true;
+    }
+    if (state.activeRegion === 'NEARBY') {
+      if (!state.nearbyRef) {
+        requestGpsLocation();
+      } else {
+        state.nearbyStatusMsg = '';
+      }
+    } else if (prevRegion === 'NEARBY') {
+      state.nearbyPickerOpen = false;
+      state.nearbyStatusMsg = '';
     }
     renderTabs();
     renderList();
@@ -3639,6 +4320,100 @@ if(root)root.ExhibitionOptimizer=api;
       activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
     }
   });
+
+  if (nearbyGpsBtn) {
+    nearbyGpsBtn.addEventListener('click', () => {
+      requestGpsLocation();
+    });
+  }
+
+  if (nearbyChangeBtn) {
+    nearbyChangeBtn.addEventListener('click', () => {
+      state.nearbyPickerOpen = !state.nearbyPickerOpen;
+      if (!state.nearbyPickerOpen) state.nearbyStatusMsg = '';
+      renderNearbyBar();
+      if (state.nearbyPickerOpen && nearbySearchInput) {
+        nearbySearchInput.focus();
+      }
+    });
+  }
+
+  if (nearbySearchInput) {
+    nearbySearchInput.addEventListener('input', () => {
+      if (nearbySearchClearBtn) nearbySearchClearBtn.hidden = !nearbySearchInput.value;
+      renderNearbySearchResults();
+    });
+    nearbySearchInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && nearbyResultsEl && nearbyResultsEl._matches && nearbyResultsEl._matches.length > 0) {
+        e.preventDefault();
+        const m = nearbyResultsEl._matches[0];
+        setNearbyRef({
+          type: 'place',
+          name: m.name,
+          lat: m.lat,
+          lon: m.lon,
+          venueId: m.venueId || null
+        }, '', 'search');
+      }
+    });
+  }
+
+  if (nearbySearchClearBtn) {
+    nearbySearchClearBtn.addEventListener('click', () => {
+      if (nearbySearchInput) nearbySearchInput.value = '';
+      nearbySearchClearBtn.hidden = true;
+      renderNearbySearchResults();
+      if (nearbySearchInput) nearbySearchInput.focus();
+    });
+  }
+
+  if (nearbyQuickChipsEl) {
+    nearbyQuickChipsEl.addEventListener('click', e => {
+      const btn = e.target.closest('.nearby-chip');
+      if (!btn) return;
+      const item = NEARBY_QUICK_PICKS[Number(btn.dataset.quickIdx)];
+      if (!item) return;
+      if (item.kind === 'venue') {
+        const v = VENUES[item.id];
+        if (v && v.coordinates) {
+          setNearbyRef({
+            type: 'place',
+            name: v.name,
+            lat: v.coordinates.lat,
+            lon: v.coordinates.lon,
+            venueId: v.id
+          }, '', 'quick_chip');
+        }
+      } else if (item.kind === 'station') {
+        const st = SEOUL_STATIONS[item.key];
+        if (st) {
+          setNearbyRef({
+            type: 'place',
+            name: st.name,
+            lat: st.lat,
+            lon: st.lon,
+            venueId: null
+          }, '', 'quick_chip');
+        }
+      }
+    });
+  }
+
+  if (nearbyResultsEl) {
+    nearbyResultsEl.addEventListener('click', e => {
+      const btn = e.target.closest('.nearby-result-btn[data-res-idx]');
+      if (!btn || !nearbyResultsEl._matches) return;
+      const m = nearbyResultsEl._matches[Number(btn.dataset.resIdx)];
+      if (!m) return;
+      setNearbyRef({
+        type: 'place',
+        name: m.name,
+        lat: m.lat,
+        lon: m.lon,
+        venueId: m.venueId || null
+      }, '', 'search');
+    });
+  }
 
   if (dayPillsEl) {
     dayPillsEl.addEventListener('click', e => {
