@@ -40,7 +40,15 @@
     else if (qs.get('notrack') === '0') localStorage.removeItem('ex_ga_optout');
     optedOut = localStorage.getItem('ex_ga_optout') === '1';
   } catch (_) {}
-  if (optedOut) return;
+  var skip = false;
+  try {
+    var mark = 'sl_author=1', from = document.referrer || '';
+    var door = /^https?:\/\/(dameun-sungandeul\.ghost\.io|localhost|127\.0\.0\.1|[a-z0-9.-]+\.ts\.net)(:\d+)?(\/|$)/i.test(from);
+    skip = door || navigator.webdriver === true;
+    if (door) document.cookie = mark + '; domain=.soulace.me; path=/; max-age=7776000; SameSite=None; Secure';
+    skip = skip || ('; ' + document.cookie + ';').indexOf('; ' + mark + ';') >= 0;
+  } catch (_) {}
+  if (optedOut || skip) return;
   var id = "G-WY11H8F54D";
   window.dataLayer = window.dataLayer || [];
   window.gtag = function(){ window.dataLayer.push(arguments); };
