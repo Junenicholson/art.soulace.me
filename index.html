@@ -1666,6 +1666,16 @@ button, input, textarea, select {
   font-weight: 500;
 }
 
+.footer-diary {
+  margin: 0 0 8px;
+}
+
+.footer-diary a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .site-footer a:hover {
   color: var(--ink);
   text-decoration: underline;
@@ -2581,6 +2591,7 @@ button, input, textarea, select {
 
   <footer class="site-footer">
     <p class="data-freshness" id="dataFreshness"></p>
+    <p class="footer-diary"><a id="diaryLink" href="https://www.soulace.me/tag/jeonsigil/" target="_blank" rel="noopener noreferrer">전시길을 만든 일기</a></p>
     <span class="footer-copy">© 2026 <a href="https://www.instagram.com/soulace_me/" target="_blank" rel="noopener noreferrer">@soulace_me</a></span>
   </footer>
 
@@ -5746,6 +5757,8 @@ if(root)root.ExhibitionOptimizer=api;
     }
     return false;
   }
+
+  $('diaryLink')?.addEventListener('click', () => track('open_diary', { location: 'footer' }));
 
   // Initial render (parse URL first so header/day pills/tabs match ?d= and ?e=)
   const restoredRoute = restoreFromUrl();
