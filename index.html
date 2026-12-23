@@ -738,42 +738,6 @@ button, input, textarea, select {
   font-weight: 500;
 }
 
-/* 장소별 도착 시각표 (시각을 넣었을 때만 · 2026-12-23 시안 그대로) */
-.stop-time-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 6px;
-  margin-bottom: 4px;
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-
-.stop-time-arrow {
-  color: #93c5fd;
-  font-weight: 500;
-}
-
-.stop-wait-pill {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
-  margin-bottom: 5px;
-  padding: 3px 8px;
-  border-radius: 8px;
-  border: 1px solid #f5d08a;
-  background: #fffbeb;
-  color: #92400e;
-  font-size: 11.5px;
-  font-weight: 600;
-  line-height: 1.4;
-  font-variant-numeric: tabular-nums;
-}
-
 .ex-booking-line,
 .stop-booking-row {
   display: flex;
@@ -2881,7 +2845,7 @@ if(root)root.ExhibitionOptimizer=api;
   const WAIT_REORDER_MAX_STOPS = 7; // 덜 기다리는 순서는 이만큼까지만 모든 순서를 따져 본다(7곳 = 5,040가지)
   const WAIT_REORDER_MAX_EXTRA_MOVE_MINS = 10; // 덜 기다리자고 이동을 이보다 더 늘리지는 않는다
   const WAIT_REORDER_MIN_GAIN_MINS = 20; // 끝나는 시각이 이만큼은 일러져야 순서를 바꾼다
-  const STOP_WAIT_SHOW_MINS = 5; // 도착 시각표에서 이만큼 넘게 기다리면 곳마다 기다림 표시를 붙인다(그보다 짧으면 입장 시각만)
+  const STOP_WAIT_SHOW_MINS = 5; // 한 곳에서 이만큼 넘게 기다릴 때만 위 내역의 '기다림 약 ○분'에 넣는다(그보다 짧으면 전체 시간에만 들어간다)
   const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
   const WEEKDAY_NAMES = ['월', '화', '수', '목', '금', '토', '일'];
 
@@ -3671,11 +3635,6 @@ if(root)root.ExhibitionOptimizer=api;
     return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
   }
 
-  // 도착 시각표의 시각 글자(자정을 넘겨도 00:00부터 다시 센다)
-  function formatClock(mins) {
-    return formatMinutes(((Math.round(mins) % 1440) + 1440) % 1440);
-  }
-
   // 시각표가 있는 동선의 전체 시간에는 문 열기를 기다리는 시간까지 넣는다(화면 맨 위와 코스 글이 같은 숫자를 쓴다)
   function routeTotalMins(r) {
     return r.totalEstimatedMins + (r.schedule ? r.schedule.waitTotalMins : 0);
@@ -4169,7 +4128,7 @@ if(root)root.ExhibitionOptimizer=api;
       .map(id => VENUES[id])
       .filter(v => v && isVenueClosedOnDay(v));
 
-    // 장소별 도착 시각표. 방문자가 시각을 직접 넣었고(맞춰 짜기 켬), 쉬는 곳·입장이 끝난 뒤 닿는 곳이 없는 동선에서만 만든다
+    // 장소별 도착 시각 셈(2026-12-23부터 시각 글자는 화면에 적지 않고, 전체 시간·기다림 합에만 쓴다). 방문자가 시각을 직접 넣었고(맞춰 짜기 켬), 쉬는 곳·입장이 끝난 뒤 닿는 곳이 없는 동선에서만 만든다
     // (그런 곳이 섞이면 위 안내가 먼저 고치라고 하므로, 못 들어갈 곳의 시각을 적어 헷갈리게 하지 않는다).
     // 위 clock 계산과 같은 걸음(도착 → 문 열 때까지 기다림 → 관람 → 이동)이다. 고르지 않은 시각은 화면에 적지 않는다.
     // 시간 맞추기 계산이 실패해 "운영시간 안에 돌기 어려워요"라고 알린 동선(timedResult 없음)과, 한 곳이라도 문 닫은 뒤에
@@ -4179,7 +4138,7 @@ if(root)root.ExhibitionOptimizer=api;
       let t = toMins(safeArrival);
       const stops = {};
       let waitTotalMins = 0;
-      let waitShownMins = 0; // 곳마다 기다림 표시를 붙이는 기다림만의 합(위 요약에는 이 값만 적는다)
+      let waitShownMins = 0; // 한 곳에서 5분 넘게 기다리는 기다림만의 합(위 요약에는 이 값만 적는다)
       let fits = true;
       orderedVenueIds.forEach((id, i) => {
         const leg = legs.find(l => l.to === id);
@@ -4912,11 +4871,9 @@ if(root)root.ExhibitionOptimizer=api;
     // 어림이라 분 단위로 정밀해 보이지 않게 맨 위 숫자만 5분 단위로 맞춘다 (내역은 그대로).
     // 10분 단위였을 때는 '갤러리 한 곳 15분'이 맨 위에 20분으로, 내역 합과 5분씩 어긋나 보였다
     const totalLabel = `전체 약 ${formatMinsLabel(Math.round(routeTotalMins(r) / 5) * 5)}`;
-    // 시각표가 있으면 '몇 곳 순서' 자리에 시작~끝 시각을 적는다(곳 수는 아래 번호로 보인다)
-    const subCountLabel = r.schedule
-      ? `${formatClock(r.schedule.startMins)}쯤 ~ ${formatClock(r.schedule.endMins)}쯤`
-      : totalCount === 1 ? '1곳' : `${totalCount}곳 순서`;
-    // 곳마다 기다림 표시가 붙는 기다림만 적는다(몇 분짜리 짧은 기다림은 전체 시간에만 들어간다)
+    // 시각(몇 시쯤)은 화면에 적지 않는다 — 길이 먼저라 시각을 뺐다(2026-12-23). 순서와 전체 시간에는 기다림이 그대로 반영된다
+    const subCountLabel = totalCount === 1 ? '1곳' : `${totalCount}곳 순서`;
+    // 한 곳에서 5분 넘게 기다리는 기다림만 적는다(몇 분짜리 짧은 기다림은 전체 시간에만 들어간다)
     const waitLabel = r.schedule?.waitShownMins ? ` · 기다림 약 ${formatMinsLabel(r.schedule.waitShownMins)}` : '';
 
     let detailLabel = '';
@@ -4995,7 +4952,7 @@ if(root)root.ExhibitionOptimizer=api;
     if (r.waitReordered && !(['empty', 'not_found'].includes(r.originInfo.status) && totalCount > 1)) {
       noticeHtml += `<div class="route-notice">문 열기 전에 닿아 오래 기다리지 않도록, 조금 더 움직이더라도 일찍 끝나는 순서로 짰어요.</div>`;
     }
-    // 시각표가 있으면 기다림이 곳마다 보이고 전체 시간에도 들어 있다 → 안내는 줄이는 법만 말한다
+    // 시각표가 있으면 기다림이 전체 시간에 들어 있다 → 안내는 줄이는 법만 말한다
     const earlyVenues = r.schedule
       ? r.orderedVenueIds.filter(id => r.schedule.stops[id].wait >= EARLY_WAIT_MINS).map(id => VENUES[id])
       : (r.earlyVenues || []);
@@ -5036,7 +4993,7 @@ if(root)root.ExhibitionOptimizer=api;
           <span class="origin-dot">출</span>
           <div>
             <span class="origin-text">${esc(r.originInfo.name)}</span>
-            <span class="origin-sub">${r.schedule ? `${formatClock(r.schedule.startMins)}쯤 ` : ''}출발</span>
+            <span class="origin-sub">출발</span>
           </div>
         </div>
         ${firstLeg ? renderLeg(firstLeg) : ''}
@@ -5073,22 +5030,12 @@ if(root)root.ExhibitionOptimizer=api;
       const bookingInfo = getBookingInfo(v);
       const bookingUrl = bookingInfo?.url || '';
       const bookingPillHtml = renderBookingPillHtml(bookingInfo, statusNote?.type === 'closed');
-      // 도착 시각표(시각을 넣었을 때만): 문 열기 전에 닿으면 기다림을 먼저 알리고 '입장' 시각을 적는다
-      const sch = r.schedule?.stops[vid];
-      const waits = sch && sch.wait >= STOP_WAIT_SHOW_MINS;
-      const timeHtml = sch ? `
-              ${waits ? `<div class="stop-wait-pill">${formatClock(sch.arrive)}쯤 도착 · 문 열기 전 (약 ${formatMinsLabel(sch.wait)} 기다림)</div>` : ''}
-              <div class="stop-time-row">
-                <span>${formatClock(sch.enter)}쯤 ${waits ? '입장' : '도착'}</span>
-                <span class="stop-time-arrow" aria-hidden="true">→</span>
-                <span>${formatClock(sch.leave)}쯤 나옴</span>
-              </div>` : '';
 
       return `
         <li class="route-stop">
           <div class="route-stop-head">
             <span class="stop-badge">${idx + 1}</span>
-            <div class="ex-main">${timeHtml}
+            <div class="ex-main">
               <div class="stop-title">${esc(titles || v.name)}</div>
               <div class="stop-venue">${esc(v.name + hoursText + closedNote)}${shows.length > 1 ? `<span class="stop-multi-tag">전시 ${shows.length}개</span>` : ''}</div>
               ${bookingPillHtml ? `<div class="stop-booking-row">${bookingPillHtml}</div>` : ''}
