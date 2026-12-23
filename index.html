@@ -1160,36 +1160,38 @@ button, input, textarea, select {
   color: var(--ink-secondary);
 }
 
-.route-summary {
+.route-head {
   display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 0 0 13px;
-  border-bottom: 1px solid var(--ink);
-}
-
-.route-summary-top {
-  display: flex;
-  flex-wrap: wrap; /* 시작~끝 시각이 붙어 길어지면 좁은 폭에서는 아래 줄로 내려간다 */
   align-items: baseline;
   justify-content: space-between;
-  gap: 4px 12px;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
 }
 
-.route-summary-main {
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.25;
-  color: var(--ink);
+.route-head-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
 }
 
-.route-summary-sub {
-  font-size: 12.5px;
-  color: var(--ink-secondary);
-  white-space: nowrap;
-  flex-shrink: 0;
+.route-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 2px;
+  padding: 14px 0 2px;
+  border-top: 1px solid var(--line);
+}
+
+.route-summary-main {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1197,18 +1199,13 @@ button, input, textarea, select {
   margin: 0;
   font-size: 12.5px;
   color: var(--ink-secondary);
-  line-height: 1.48;
+  line-height: 1.45;
   font-variant-numeric: tabular-nums;
   word-break: keep-all;
 }
 
-.route-summary-pace {
-  margin: 3px 0 0;
-  font-size: 12.5px;
-  font-weight: 500;
-  color: #9a3412;
-  line-height: 1.45;
-  word-break: keep-all;
+.route-actions {
+  margin-top: 14px;
 }
 
 /* Naver Map export bar */
@@ -1216,7 +1213,7 @@ button, input, textarea, select {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 0;
 }
 
 .naver-map-btn {
@@ -1509,7 +1506,7 @@ button, input, textarea, select {
 }
 
 .route-booking-note {
-  margin: 12px 0 0;
+  margin: 16px 0 0;
   padding: 9px 12px;
   border-radius: 9px;
   background: var(--surface-subtle);
@@ -4867,24 +4864,24 @@ if(root)root.ExhibitionOptimizer=api;
     const totalCount = r.orderedVenueIds.length;
     const wdKo = WEEKDAY_NAMES[weekdayOf(state.visitDay)];
 
-    const dwellBasisLabel = `${r.dwellBasis} ${r.isCustomDwell ? '기준' : '어림'}`;
-    // 어림이라 분 단위로 정밀해 보이지 않게 맨 위 숫자만 5분 단위로 맞춘다 (내역은 그대로).
-    // 10분 단위였을 때는 '갤러리 한 곳 15분'이 맨 위에 20분으로, 내역 합과 5분씩 어긋나 보였다
+    // 어림이라 분 단위로 정밀해 보이지 않게 전체 숫자만 5분 단위로 맞춘다 (내역은 그대로).
+    // 10분 단위였을 때는 '갤러리 한 곳 15분'이 20분으로, 내역 합과 5분씩 어긋나 보였다
     const totalLabel = `전체 약 ${formatMinsLabel(Math.round(routeTotalMins(r) / 5) * 5)}`;
     // 시각(몇 시쯤)은 화면에 적지 않는다 — 길이 먼저라 시각을 뺐다(2026-12-23). 순서와 전체 시간에는 기다림이 그대로 반영된다
     const subCountLabel = totalCount === 1 ? '1곳' : `${totalCount}곳 순서`;
     // 한 곳에서 5분 넘게 기다리는 기다림만 적는다(몇 분짜리 짧은 기다림은 전체 시간에만 들어간다)
     const waitLabel = r.schedule?.waitShownMins ? ` · 기다림 약 ${formatMinsLabel(r.schedule.waitShownMins)}` : '';
 
+    // 괄호 안의 계산 기준(갤러리/미술관 어림 등)은 아래 각주(.route-footnote)와 겹쳐 요약 줄을 무겁게 하므로 덜어낸다
     let detailLabel = '';
     if (r.legs.length === 0) {
-      detailLabel = `관람 약 ${formatMinsLabel(r.dwellTotalMins)} (${dwellBasisLabel})${waitLabel}`;
+      detailLabel = `관람 약 ${formatMinsLabel(r.dwellTotalMins)}${waitLabel}`;
     } else if (r.longLegCount === 0) {
-      detailLabel = `도보 ${formatMinsLabel(r.walkTotalMins)} · 관람 ${formatMinsLabel(r.dwellTotalMins)} (${dwellBasisLabel})${waitLabel} · ${formatKm(r.totalKm)}`;
+      detailLabel = `도보 ${formatMinsLabel(r.walkTotalMins)} · 관람 ${formatMinsLabel(r.dwellTotalMins)}${waitLabel} · ${formatKm(r.totalKm)}`;
     } else if (r.longLegCount === r.legs.length) {
-      detailLabel = `대중교통·차량 약 ${formatMinsLabel(r.transitTotalMins)} (${r.longLegCount}구간 어림) · 관람 ${formatMinsLabel(r.dwellTotalMins)} (${dwellBasisLabel})${waitLabel} · ${formatKm(r.totalKm)}`;
+      detailLabel = `대중교통·차량 약 ${formatMinsLabel(r.transitTotalMins)} · 관람 ${formatMinsLabel(r.dwellTotalMins)}${waitLabel} · ${formatKm(r.totalKm)}`;
     } else {
-      detailLabel = `이동 약 ${formatMinsLabel(r.moveTotalMins)} (도보 ${formatMinsLabel(r.walkTotalMins)} + 장거리 ${r.longLegCount}구간 어림) · 관람 ${formatMinsLabel(r.dwellTotalMins)} (${dwellBasisLabel})${waitLabel} · ${formatKm(r.totalKm)}`;
+      detailLabel = `이동 약 ${formatMinsLabel(r.moveTotalMins)} · 관람 ${formatMinsLabel(r.dwellTotalMins)}${waitLabel} · ${formatKm(r.totalKm)}`;
     }
 
     const lateNames = r.lateVenues.length > 1
@@ -4922,7 +4919,13 @@ if(root)root.ExhibitionOptimizer=api;
           <button type="button" class="notice-action-btn" id="removeNoSameDayBtn">오늘 예약 불가 ${r.blockedTodayBookingVenues.length}곳 빼고 다시 짜기</button>
         </div>
       `;
-    } else if (r.otherBookingVenues && r.otherBookingVenues.length > 0) {
+    }
+    if (paceNote) {
+      noticeHtml += `
+        <div class="route-notice is-warning route-pace-notice">${esc(paceNote)}</div>
+      `;
+    }
+    if (!(r.blockedTodayBookingVenues && r.blockedTodayBookingVenues.length > 0) && r.otherBookingVenues && r.otherBookingVenues.length > 0) {
       const otherNames = r.otherBookingVenues.map(v => v.name).join(', ');
       noticeHtml += `
         <div class="route-notice">
@@ -4962,7 +4965,7 @@ if(root)root.ExhibitionOptimizer=api;
         : `${earlyVenues[0].name}에는`;
       noticeHtml += r.schedule
         ? `<div class="route-notice">${esc(earlyNames)} 문 열기 전에 도착해요. 시작 시각을 늦추면 기다리는 시간이 줄어요.</div>`
-        : `<div class="route-notice">${esc(earlyNames)} 문 열기 전에 도착해요. 기다리는 시간은 위 전체 시간에 들어 있지 않으니, 시작 시각을 늦춰 보세요.</div>`;
+        : `<div class="route-notice">${esc(earlyNames)} 문 열기 전에 도착해요. 기다리는 시간은 아래 전체 시간에 들어 있지 않으니, 시작 시각을 늦춰 보세요.</div>`;
     }
     if (r.fallbackNote) {
       noticeHtml += `<div class="route-notice">${esc(r.fallbackNote)}</div>`;
@@ -5086,28 +5089,29 @@ if(root)root.ExhibitionOptimizer=api;
         ? '<p class="naver-map-note">네이버 지도는 한 번에 7곳까지 지원해 여러 부로 나누어 연결했어요.</p>'
         : '';
       naverHtml = `
-        <div class="naver-map-bar">${buttons}</div>
-        <div class="share-bar">
-          <button type="button" class="share-btn" id="copyCourseBtn">코스 글 복사</button>
-          <button type="button" class="share-btn" id="shareLinkBtn">이 코스 링크 공유</button>
+        <div class="route-actions">
+          <div class="naver-map-bar">${buttons}</div>
+          <div class="share-bar">
+            <button type="button" class="share-btn" id="copyCourseBtn">코스 글 복사</button>
+            <button type="button" class="share-btn" id="shareLinkBtn">이 코스 링크 공유</button>
+          </div>
+          ${splitNote}
         </div>
-        ${splitNote}
       `;
     }
 
     routeResultEl.innerHTML = `
-      <div class="route-summary">
-        <div class="route-summary-top">
-          <span class="route-summary-main">${esc(totalLabel)}</span>
-          <span class="route-summary-sub">${esc(subCountLabel)}</span>
-        </div>
-        <p class="route-summary-detail">${esc(detailLabel)}</p>
-        ${paceNote ? `<p class="route-summary-pace">${esc(paceNote)}</p>` : ''}
+      <div class="route-head">
+        <span class="route-head-title">${esc(subCountLabel)}</span>
       </div>
-      ${naverHtml}
       ${noticeHtml}
       ${originHtml}
       <ol class="route-stops">${stopsHtml}</ol>
+      <div class="route-summary">
+        <span class="route-summary-main">${esc(totalLabel)}</span>
+        <p class="route-summary-detail">${esc(detailLabel)}</p>
+      </div>
+      ${naverHtml}
       ${!hasConfirmedBookingNotice ? `<p class="route-booking-note">‘사전예약’ 표시는 공식 안내로 확인한 곳에만 붙어요. 표시 없는 곳도 예약이 필요할 수 있으니 가기 전에 각 카드의 공식 ↗에서 확인해 주세요.</p>` : ''}
       <p class="route-footnote">
         시간은 모두 어림입니다. 도보는 직선거리 × ${DETOUR_FACTOR}배(시속 ${WALKING_SPEED_KMH}km), ${LONG_LEG_KM}km 이상 장거리 구간은 대중교통·차량 기준(기본 ${TRANSIT_OVERHEAD_MINS}분 + 시속 ${TRANSIT_SPEED_KMH}km, 5분 단위), 관람은 ${r.dwellBasis}으로 계산했어요. 실제 이동 시간은 네이버 지도에서 확인해 주세요.
