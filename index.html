@@ -29,7 +29,7 @@
 <meta name="twitter:description" content="서울·근교 전시를 마감 임박순으로 고르고 도보 동선까지 짜는 전시 지도.">
 <meta name="twitter:image" content="https://art.soulace.me/og-image.png">
 <meta name="naver-site-verification" content="bfdcf85afae83c10b361aa38c7f422a39e6adad7">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://art.soulace.me/#website","url":"https://art.soulace.me/","name":"전시길","alternateName":["art.soulace.me","서울 전시 지도"],"inLanguage":"ko-KR","description":"서울·근교 전시를 마감 임박순으로 고르고 도보 동선까지 짜는 전시 지도."},{"@type":"WebApplication","@id":"https://art.soulace.me/#webapp","url":"https://art.soulace.me/","name":"전시길","description":"서울·근교 전시를 마감 임박순으로 고르고 도보 동선까지 짜는 전시 지도.","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"areaServed":{"@type":"Place","name":"서울 및 수도권 근교"},"featureList":["방문일 기준 휴관·개관 자동 필터링","현재 위치·역·공간 기준 내 근처 전시 거리순 탐색","마감 임박순 서울·근교 미술관 및 갤러리 전시 목록","출발역 기준 도보 최단 동선 계산 및 네이버 지도 연동","코스 링크 공유 및 신규 전시·갤러리 제안"],"image":"https://art.soulace.me/og-image.png"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.soulace.me/about/#creator","name":"담은순간들","alternateName":"Soulace","url":"https://www.soulace.me/about/","sameAs":["https://www.soulace.me/","https://www.instagram.com/soulace_me/"]},{"@type":"WebSite","@id":"https://art.soulace.me/#website","url":"https://art.soulace.me/","name":"전시길","alternateName":["art.soulace.me","서울 전시 지도"],"inLanguage":"ko-KR","description":"서울·근교 전시를 마감 임박순으로 고르고 도보 동선까지 짜는 전시 지도.","creator":{"@id":"https://www.soulace.me/about/#creator"}},{"@type":"WebApplication","@id":"https://art.soulace.me/#webapp","url":"https://art.soulace.me/","name":"전시길","description":"서울·근교 전시를 마감 임박순으로 고르고 도보 동선까지 짜는 전시 지도.","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"creator":{"@id":"https://www.soulace.me/about/#creator"},"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"areaServed":{"@type":"Place","name":"서울 및 수도권 근교"},"featureList":["방문일 기준 휴관·개관 자동 필터링","현재 위치·역·공간 기준 내 근처 전시 거리순 탐색","마감 임박순 서울·근교 미술관 및 갤러리 전시 목록","출발역 기준 도보 최단 동선 계산 및 네이버 지도 연동","코스 링크 공유 및 신규 전시·갤러리 제안"],"image":"https://art.soulace.me/og-image.png"}]}</script>
 <script>
 (function(){
   if (location.hostname !== "art.soulace.me") return;
@@ -1640,11 +1640,30 @@ button, input, textarea, select {
 
 /* Footer */
 .site-footer {
-  padding: 18px 20px 156px;
+  padding: 20px 20px 156px;
   text-align: center;
   font-size: 12px;
   color: var(--ink-muted);
   border-top: 1px solid var(--line);
+}
+
+.footer-about {
+  max-width: 460px;
+  margin: 0 auto 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.footer-sep {
+  display: inline-block;
+  margin: 0 7px;
+  color: var(--ink-muted);
+  opacity: 0.65;
 }
 
 .data-freshness {
@@ -2475,16 +2494,7 @@ button, input, textarea, select {
 
       <div class="filter-hidden-bar" id="filterHiddenBar" hidden role="status" aria-live="polite"></div>
 
-      <ul class="exhibition-list" id="exhibitionList" aria-label="마감 임박순 전시 목록"><li class="ex-item ex-seo-summary" data-nosnippet><div class="ex-title">서울·근교 미술관·갤러리 111곳 전시 목록</div><div class="ex-meta">진행 중·예정 전시 103건 · 주요 권역: 삼청 24건, 한남 22건, 근교 12건, 용산 9건, 부암 4건, 을지로 4건, 평창 4건, 청담 3건, 서촌 2건, 성수 2건</div></li>
-<li class="ex-item"><div class="ex-title">스페이스K 서울 — 친구, 그리고 이웃 FRIENDS AND NEIGHBORS</div><div class="ex-meta">기타 · KAWS · 2026-07-23–2026-12-27 · 화–일 10:00–18:00, 월 휴관 · 서울 강서구 마곡중앙8로 32</div></li>
-<li class="ex-item"><div class="ex-title">호암미술관 — 2026 아트스펙트럼: 방이있고 모든 라디오가 각기 다른 주파수를 향하고 있다</div><div class="ex-meta">근교 · 아시아 중심 작가·창작자 23명(팀) · 2026-09-01–2026-12-27 · 화–일 10:00–18:00 (매표 마감 17:00, 월·1/1·설/추석 당일 휴관) · 경기 용인시 처인구 포곡읍 에버랜드로562번길 38 <a href="https://www.leeumhoam.org/hoam" rel="noopener noreferrer">공식 안내</a></div></li>
-<li class="ex-item"><div class="ex-title">리움미술관 — 우스모스 · OUSSSMOS</div><div class="ex-meta">한남 · 구정아 · 2026-09-05–2026-12-27 · 10:00–18:00 · 서울 용산구 이태원로55길 60-16</div></li>
-<li class="ex-item"><div class="ex-title">아트선재센터 — 버티컬즈</div><div class="ex-meta">삼청 · 구나·김민훈·이다미·이립·전우진·최고은·황수연 · 2026-10-27–2026-12-27 · 12:00–18:00 · 서울 종로구 율곡로3길 87</div></li>
-<li class="ex-item"><div class="ex-title">아트선재센터 — 불, 어느 아카이브</div><div class="ex-meta">삼청 · 고이즈미 메이로 · 2026-10-27–2026-12-27 · 12:00–18:00 · 서울 종로구 율곡로3길 87</div></li>
-<li class="ex-item"><div class="ex-title">아트선재센터 — 이갈이</div><div class="ex-meta">삼청 · 최하늘 · 2026-10-27–2026-12-27 · 12:00–18:00 · 서울 종로구 율곡로3길 87</div></li>
-<li class="ex-item"><div class="ex-title">현대화랑 — IMAGINATIO</div><div class="ex-meta">삼청 · 박민준 · 2026-11-11–2026-12-27 · 화–일 10:00–18:00 (월 휴관) · 서울 종로구 삼청로 8</div></li>
-<li class="ex-item"><div class="ex-title">실린더 2 · CYLINDER TWO — The Wellness Complex</div><div class="ex-meta">용산 · Maryam Jafri (기획 이설희) · 2026-11-28–2026-12-27 · 목–일 13:00–19:00 (전시 공지 기준) · 서울 용산구 한강대로48길 24</div></li>
-<li class="ex-item"><div class="ex-title">김세중미술관 — 서울조각회 정기전: 각자의 시간, 하나의 풍경</div><div class="ex-meta">용산 · 서울조각회 · 2026-12-12–2026-12-27 · 화–일 11:00–17:00 (월·공휴일 휴관, 무료) · 서울 용산구 효창원로70길 35</div></li>
+      <ul class="exhibition-list" id="exhibitionList" aria-label="마감 임박순 전시 목록"><li class="ex-item ex-seo-summary" data-nosnippet><div class="ex-title">서울·근교 미술관·갤러리 111곳 전시 목록</div><div class="ex-meta">진행 중·예정 전시 94건 · 주요 권역: 한남 21건, 삼청 20건, 근교 11건, 용산 7건, 부암 4건, 을지로 4건, 평창 4건, 청담 3건, 서촌 2건, 성수 2건</div></li>
 <li class="ex-item"><div class="ex-title">이화익갤러리 — Make-believe</div><div class="ex-meta">삼청 · 박기일 · 2026-12-09–2026-12-29 · 월–토 10:00–18:00, 일·공휴일 휴관 · 서울 종로구 율곡로3길 67</div></li>
 <li class="ex-item"><div class="ex-title">PKM 갤러리 — 부유하는 아이 · Floating I</div><div class="ex-meta">삼청 · 정영도 · 2026-11-13–2026-12-30 · 화–일 10:00–18:00 (입장 마감 17:30, 월 휴관) · 서울 종로구 삼청로7길 40</div></li>
 <li class="ex-item"><div class="ex-title">캔파운데이션 · MO BY CAN — Scrap, Screen, Story (MO BY CAN)</div><div class="ex-meta">한남 · 명륜동 작업실 결과보고전 · 2026-11-24–2026-12-30 · 월–토 10:00–18:00 · 서울 용산구 이태원로27길 101 (한남동 733-70) 1층</div></li>
@@ -2639,8 +2649,9 @@ button, input, textarea, select {
   </main>
 
   <footer class="site-footer">
+    <p class="footer-about">서울·근교 미술관과 갤러리 전시를 마감 임박순과 내 근처 거리순으로 고르고, 휴관일을 피해 도보 동선까지 짜는 무료 전시 지도입니다.</p>
     <p class="data-freshness" id="dataFreshness"></p>
-    <p class="footer-diary"><a id="diaryLink" href="https://www.soulace.me/tag/jeonsigil/" target="_blank" rel="noopener noreferrer">전시길을 만든 일기</a></p>
+    <p class="footer-diary"><a id="diaryLink" href="https://www.soulace.me/tag/jeonsigil/" target="_blank" rel="noopener noreferrer">전시길을 만든 일기</a><span class="footer-sep" aria-hidden="true">·</span><a id="creatorLink" href="https://www.soulace.me/about/" target="_blank" rel="noopener noreferrer">만든 곳 담은순간들</a></p>
     <span class="footer-copy">© 2026 <a href="https://www.instagram.com/soulace_me/" target="_blank" rel="noopener noreferrer">@soulace_me</a></span>
   </footer>
 
